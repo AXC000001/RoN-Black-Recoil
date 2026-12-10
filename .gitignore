@@ -1,0 +1,16 @@
+# Salida del instalador
+dist/
+
+# Archivos del juego y de otros mods: nunca se suben
+*.pak
+*.ucas
+*.utoc
+*.uasset
+*.uexp
+*.usmap
+*.zip
+*.rar
+*.7z
+
+# Apuntes locales
+Ejemplo Recoil.png
