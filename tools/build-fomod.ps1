@@ -16,7 +16,7 @@ $niveles = @(
   @{ N = 2; V = '1.35'; Name = 'Level 2 - Cadet / Nivel 2 - Cadete'
      Desc = "EN: CADET. Not half bad.`nIntensity x1.35 (35% more). Kicks of about 1.5-2 degrees aiming, 2.5-4.5 from the hip.`nControl: medium. Short bursts will keep you out of trouble.`n`nES: CADETE. No se te da tan mal.`nIntensidad x1,35 (35% más). Culatazos de unos 1,5-2 grados apuntando, 2,5-4,5 desde la cadera.`nControl: medio. En ráfagas cortas no pasas apuros." }
   @{ N = 3; V = '1.80'; Name = 'Level 3 - Rookie / Nivel 3 - Rookie'
-     Desc = "EN: ROOKIE. Better spend some more time at the range.`nIntensity x1.80 (80% more). Kicks of about 2-2.7 degrees aiming, 3.5-6 from the hip.`nControl: hard. Full auto only up close... and say sorry to the ceiling.`n`nES: ROOKIE. Mejor practica un poco más.`nIntensidad x1,80 (80% más). Culatazos de unos 2-2,7 grados apuntando, 3,5-6 desde la cadera.`nControl: difícil. Automático solo de cerca... y pídele perdón al techo." }
+     Desc = "EN: ROOKIE. Better spend some more time at the range.`nIntensity x1.80 (80% more). Kicks of about 2-2.7 degrees aiming, 3.5-6 from the hip.`nControl: hard. Full auto only up close... the only safe place is where you are aiming.`n`nES: ROOKIE. Mejor practica un poco más.`nIntensidad x1,80 (80% más). Culatazos de unos 2-2,7 grados apuntando, 3,5-6 desde la cadera.`nControl: difícil. Automático solo de cerca... el único lugar seguro es donde apuntas." }
 )
 function Esc([string]$s) { [Security.SecurityElement]::Escape($s) }
 
