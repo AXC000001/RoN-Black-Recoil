@@ -93,6 +93,8 @@ To uninstall, delete the `RoNBlackRecoil` folder.
 
 ## ▌ For modders
 
+**[SETUP.md](SETUP.md)** explains how to change, test and package the mod, and what each part of the code does (English and Spanish).
+
 All values are in [`RoNBlackRecoil/Scripts/config.lua`](RoNBlackRecoil/Scripts/config.lua) (comments in Spanish). The mod writes the profile it applied to each weapon in `UE4SS.log`.
 
 Build the installer (the zip is created in `dist\`):
