@@ -22,11 +22,13 @@ Requires [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (tested with 4.0.0). Inst
 
 Download the zip from [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases). The zip works both ways: as a FOMOD installer for Mod Organizer 2, or by copying a folder.
 
-| Level | Strength |
-|---|---|
-| 1 – Basic (recommended) | ×1.00 |
-| 2 – Strong | ×1.35 |
-| 3 – Very strong | ×1.80 |
+| Level | Strength | Kick aiming / hip | Control |
+|---|---|---|---|
+| 1 – **Veteran**: you know your way around a gun (recommended) | ×1.00 | ~1.1–1.5° / 2–3.5° | Easy, even on full auto |
+| 2 – **Cadet**: not half bad | ×1.35 | ~1.5–2° / 2.5–4.5° | Medium, stick to short bursts |
+| 3 – **Rookie**: better spend more time at the range | ×1.80 | ~2–2.7° / 3.5–6° | Hard, full auto only up close |
+
+Kick sizes are approximate peaks for lethal weapons, from simulation.
 
 ### Mod Organizer 2
 
@@ -73,7 +75,15 @@ Es compatible con [RoN Black](https://github.com/AXC000001/RoN-Black), pero no l
 
 ### Instalación
 
-Necesita [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (probado con 4.0.0), instalado en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases). Niveles: 1 básico (x1,00), 2 fuerte (x1,35), 3 muy fuerte (x1,80).
+Necesita [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (probado con 4.0.0), instalado en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases).
+
+| Nivel | Intensidad | Culatazo apuntando / cadera | Control |
+|---|---|---|---|
+| 1 – **Veterano**: sabes manejar armas (recomendado) | x1,00 | ~1,1–1,5° / 2–3,5° | Fácil, incluso en automático |
+| 2 – **Cadete**: no se te da tan mal | x1,35 | ~1,5–2° / 2,5–4,5° | Medio, mejor en ráfagas cortas |
+| 3 – **Rookie**: mejor practica un poco más | x1,80 | ~2–2,7° / 3,5–6° | Difícil, automático solo de cerca |
+
+Los tamaños son máximos aproximados en armas letales, según simulación.
 
 **Con Mod Organizer 2**
 

@@ -11,12 +11,12 @@ Copy-Item "$T\RoNBlackRecoil" "$out\RoNBlackRecoil" -Recurse
 Copy-Item "$T\LICENSE" "$out\LICENSE"
 
 $niveles = @(
-  @{ N = 1; V = '1.00'; Name = 'Level 1 - Basic / Nivel 1 - Basico'
-     Desc = "EN: Recommended. Noticeable kicks that are easy to control.`n`nES: Recomendado. Culatazos que se notan y se controlan bien." }
-  @{ N = 2; V = '1.35'; Name = 'Level 2 - Strong / Nivel 2 - Fuerte'
-     Desc = "EN: Kicks 35% stronger than level 1.`n`nES: Culatazos 35% mas fuertes que el nivel 1." }
-  @{ N = 3; V = '1.80'; Name = 'Level 3 - Very strong / Nivel 3 - Muy fuerte'
-     Desc = "EN: Kicks 80% stronger than level 1. Full auto is only useful up close.`n`nES: Culatazos 80% mas fuertes que el nivel 1. El automatico solo sirve de cerca." }
+  @{ N = 1; V = '1.00'; Name = 'Level 1 - Veteran / Nivel 1 - Veterano'
+     Desc = "EN: VETERAN. You know your way around a gun. (Recommended)`nIntensity x1.00. Kicks of about 1.1-1.5 degrees aiming, 2-3.5 from the hip.`nControl: easy. Even full auto behaves.`n`nES: VETERANO. Sabes manejar armas. (Recomendado)`nIntensidad x1,00. Culatazos de unos 1,1-1,5 grados apuntando, 2-3,5 desde la cadera.`nControl: fácil. Hasta en automático se porta bien." }
+  @{ N = 2; V = '1.35'; Name = 'Level 2 - Cadet / Nivel 2 - Cadete'
+     Desc = "EN: CADET. Not half bad.`nIntensity x1.35 (35% more). Kicks of about 1.5-2 degrees aiming, 2.5-4.5 from the hip.`nControl: medium. Short bursts will keep you out of trouble.`n`nES: CADETE. No se te da tan mal.`nIntensidad x1,35 (35% más). Culatazos de unos 1,5-2 grados apuntando, 2,5-4,5 desde la cadera.`nControl: medio. En ráfagas cortas no pasas apuros." }
+  @{ N = 3; V = '1.80'; Name = 'Level 3 - Rookie / Nivel 3 - Rookie'
+     Desc = "EN: ROOKIE. Better spend some more time at the range.`nIntensity x1.80 (80% more). Kicks of about 2-2.7 degrees aiming, 3.5-6 from the hip.`nControl: hard. Full auto only up close... and say sorry to the ceiling.`n`nES: ROOKIE. Mejor practica un poco más.`nIntensidad x1,80 (80% más). Culatazos de unos 2-2,7 grados apuntando, 3,5-6 desde la cadera.`nControl: difícil. Automático solo de cerca... y pídele perdón al techo." }
 )
 function Esc([string]$s) { [Security.SecurityElement]::Escape($s) }
 
