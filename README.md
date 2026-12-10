@@ -1,38 +1,73 @@
+<div align="center">
+
+<img src="media/portada.png" alt="RoN Black Recoil" width="100%">
+
 # RoN Black Recoil
 
-![RoN Black Recoil](media/portada.png)
+### Trained hands. No endless climb.
 
-Recoil overhaul for **Ready or Not**. Your officer is trained: the muzzle no longer climbs forever. Each shot kicks the view in a random direction around your point of aim, and the kicks grow the longer you keep firing. Requires UE4SS.
+Recoil overhaul for **Ready or Not**: random kicks around your point of aim.
 
-**[Download on Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657)**
+[![Nexus Mods](https://img.shields.io/badge/Download-Nexus%20Mods-ff8a2a?style=for-the-badge)](https://www.nexusmods.com/readyornot/mods/9657)
+[![Releases](https://img.shields.io/badge/Download-GitHub%20Releases-ff3b30?style=for-the-badge)](https://github.com/AXC000001/RoN-Black-Recoil/releases)
+[![License](https://img.shields.io/badge/License-GPL--3.0-8a929c?style=for-the-badge)](LICENSE)
 
-*Español más abajo.*
+**🔴 VETERAN &nbsp;·&nbsp; 🟠 CADET &nbsp;·&nbsp; 🔴 ROOKIE**
 
-## What it does
+Three intensity levels. Press **F7** in game to compare with vanilla.
 
-- **Random kicks** (up, down, sideways and diagonals) that always return to where you were aiming.
-- **Sustained fire builds up.** Controlled pairs stay tight; full auto or trigger spam opens up. Pausing cools the weapon down.
-- **Hip fire** opens much faster and wider than aiming down sights.
-- **Per weapon type** (pistol, magnum, SMG, rifle, shotgun, less-lethal), scaled by each weapon's original recoil. Very high fire rates heat up a bit less per bullet.
+[Features](#features) · [Levels](#levels) · [Install](#install) · [Español](#español)
+
+</div>
+
+---
+
+## ▌ Description
+
+Your officer is **trained**: the muzzle no longer climbs forever. Each shot kicks your view in a **random direction around your point of aim** and comes back. The longer you keep firing, the bigger the kicks, up to a limit.
+
+Fire with control and stay tight. Hold the trigger and fight for every round.
+
+<a id="features"></a>
+
+## ▌ Main features
+
+**🔫 How it shoots**
+
+- **Random kicks** up, down, sideways and diagonals, that always return to where you were aiming.
+- **Sustained fire builds up:** controlled pairs stay tight, full auto or trigger spam opens up. Pausing cools the weapon down.
+- **Aiming vs hip fire:** from the hip it opens much faster and wider, best kept for close quarters.
+- **Dry firing** an empty magazine does not kick.
+
+**🎯 Every weapon type has its own feel**
+
+- Pistols, magnums, SMGs, rifles, shotguns and less-lethal.
+- Scaled by each weapon's original recoil, so powerful guns still hit harder.
+- Very high fire rates heat up a bit less per bullet.
+
+**👁️ Comfort**
+
 - **Sights stay put:** the first-person weapon model no longer drifts upward during bursts.
 - **Softer camera shake** on the harshest weapons (LAR Grizzly, Python, M14, Mossberg 590M and others that share their shake).
-- **F7** turns the mod on and off in game, to compare with the original.
+- Only **your** weapon changes. AI recoil is not touched.
 
-Only your own weapon is affected. AI recoil is not touched, so it can be used together with [RoN Black](https://github.com/AXC000001/RoN-Black), which is not required. Multiplayer has not been tested.
+<a id="levels"></a>
 
-## Install
-
-Requires [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (tested with 4.0.0). Install it in `Ready Or Not\ReadyOrNot\Binaries\Win64`.
-
-Download the zip from [Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657) or from [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases). The zip works both ways: as a FOMOD installer for Mod Organizer 2, or by copying a folder.
+## ▌ Intensity levels
 
 | Level | Strength | Kick aiming / hip | Control |
-|---|---|---|---|
-| 1 – **Veteran**: you know your way around a gun (recommended) | ×1.00 | ~1.1–1.5° / 2–3.5° | Easy, even on full auto |
-| 2 – **Cadet**: not half bad | ×1.35 | ~1.5–2° / 2.5–4.5° | Medium, stick to short bursts |
-| 3 – **Rookie**: better spend more time at the range | ×1.80 | ~2–2.7° / 3.5–6° | Hard, full auto only up close |
+|---|:---:|:---:|---|
+| 🔴 **VETERAN** (recommended)<br>*You know your way around a gun.* | ×1.00 | ~1.1–1.5° / 2–3.5° | **Easy**, even on full auto |
+| 🟠 **CADET**<br>*Not half bad.* | ×1.35 | ~1.5–2° / 2.5–4.5° | **Medium**, stick to short bursts |
+| 🔴 **ROOKIE**<br>*Better spend some more time at the range.* | ×1.80 | ~2–2.7° / 3.5–6° | **Hard**, full auto only up close... the only safe place is where you are aiming |
 
-Kick sizes are approximate peaks for lethal weapons, from simulation.
+<sub>Kick sizes are approximate peaks for lethal weapons, from simulation.</sub>
+
+<a id="install"></a>
+
+## ▌ Installation
+
+Install [UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases) first, in `Ready Or Not\ReadyOrNot\Binaries\Win64`. Then get the zip from [Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657) or [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases).
 
 ### Mod Organizer 2
 
@@ -43,51 +78,69 @@ Kick sizes are approximate peaks for lethal weapons, from simulation.
 ### Manual
 
 1. Copy the `RoNBlackRecoil` folder from the zip into `Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods\`.
-2. That is level 1. For another level, copy `niveles\2\nivel.lua` or `niveles\3\nivel.lua` from the zip into `RoNBlackRecoil\Scripts\` and replace the file.
+2. That is VETERAN. For CADET or ROOKIE, copy `niveles\2\nivel.lua` or `niveles\3\nivel.lua` from the zip into `RoNBlackRecoil\Scripts\` and replace the file.
 
 To uninstall, delete the `RoNBlackRecoil` folder.
 
-## Tuning
+## ▌ Requirements and compatibility
+
+- [UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases).
+- Mod Organizer 2 users: the [Ready or Not plugin](https://github.com/AXC000001/Ready-or-Not-MO2-Plugin).
+- Tested on Steam build **27084019**.
+- Works with [RoN Black](https://github.com/AXC000001/RoN-Black), which is not required.
+- Don't combine it with other recoil mods: this one overrides the recoil of the weapon in your hands.
+- Multiplayer is untested.
+
+## ▌ For modders
 
 All values are in [`RoNBlackRecoil/Scripts/config.lua`](RoNBlackRecoil/Scripts/config.lua) (comments in Spanish). The mod writes the profile it applied to each weapon in `UE4SS.log`.
 
-## Build the installer
+Build the installer (the zip is created in `dist\`):
 
 ```powershell
 pwsh -File tools\build-fomod.ps1 -Version 0.1.0
 ```
 
-The zip is created in `dist\`.
+## ▌ Shout outs
 
-## License
+- **VOID Interactive**, for Ready or Not.
+- The **UE4SS team**, for the framework this mod runs on.
 
-GPL-3.0. Ready or Not and its assets belong to VOID Interactive. No game files are included.
+## ▌ License
+
+Free and open source under [GPL-3.0](LICENSE). Ready or Not and its assets belong to VOID Interactive. No game files are included.
 
 ---
 
-## Español
+<a id="español"></a>
 
-Rediseño del retroceso para **Ready or Not**. Tu operador está entrenado: el arma ya no sube sin parar. Cada disparo mueve la vista al azar alrededor del punto al que apuntas, y los culatazos crecen mientras sigas disparando.
+<details>
+<summary><h2>▌ Español (clic para abrir)</h2></summary>
 
-- Disparando por parejas se mantiene controlado; en automático o spameando el gatillo se abre. Al pausar, se enfría.
+**RoN Black Recoil** rediseña el retroceso: tu operador está **entrenado** y el arma ya no sube sin parar. Cada disparo sacude la vista **al azar alrededor de tu punto de mira** y regresa. Cuanto más sigas disparando, más grandes los culatazos, hasta un tope.
+
+### Características
+
+- Por parejas se mantiene controlado; en automático o spameando el gatillo se abre. Al pausar, se enfría.
 - Desde la cadera se abre mucho más y más rápido que apuntando.
-- Cada tipo de arma tiene sus valores, ajustados según su retroceso original.
-- El modelo del arma y su mira ya no trepan en las ráfagas.
+- Pistolas, magnum, subfusiles, fusiles, escopetas y no letales tienen sus propios valores, según el retroceso original de cada arma.
+- El modelo del arma y su mira ya no trepan en las ráfagas, y la sacudida de cámara es más suave en las armas más bruscas.
+- Solo cambia **tu** arma; la IA no se toca.
 - **F7** activa o desactiva el mod en partida.
 
-Es compatible con [RoN Black](https://github.com/AXC000001/RoN-Black), pero no lo necesita. No se ha probado en multijugador.
+### Niveles
+
+| Nivel | Intensidad | Culatazo apuntando / cadera | Control |
+|---|:---:|:---:|---|
+| 🔴 **VETERANO** (recomendado)<br>*Sabes manejar armas.* | x1,00 | ~1,1–1,5° / 2–3,5° | **Fácil**, incluso en automático |
+| 🟠 **CADETE**<br>*No se te da tan mal.* | x1,35 | ~1,5–2° / 2,5–4,5° | **Medio**, mejor en ráfagas cortas |
+| 🔴 **ROOKIE**<br>*Mejor practica un poco más.* | x1,80 | ~2–2,7° / 3,5–6° | **Difícil**, automático solo de cerca... el único lugar seguro es donde apuntas |
+
+<sub>Los tamaños son máximos aproximados en armas letales, según simulación.</sub>
 
 ### Instalación
 
-Necesita [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (probado con 4.0.0), instalado en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657) o de [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases).
-
-| Nivel | Intensidad | Culatazo apuntando / cadera | Control |
-|---|---|---|---|
-| 1 – **Veterano**: sabes manejar armas (recomendado) | x1,00 | ~1,1–1,5° / 2–3,5° | Fácil, incluso en automático |
-| 2 – **Cadete**: no se te da tan mal | x1,35 | ~1,5–2° / 2,5–4,5° | Medio, mejor en ráfagas cortas |
-| 3 – **Rookie**: mejor practica un poco más | x1,80 | ~2–2,7° / 3,5–6° | Difícil, automático solo de cerca |
-
-Los tamaños son máximos aproximados en armas letales, según simulación.
+Instala antes [UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases) en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657) o de [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases).
 
 **Con Mod Organizer 2**
 
@@ -98,6 +151,12 @@ Los tamaños son máximos aproximados en armas letales, según simulación.
 **Manual**
 
 1. Copia la carpeta `RoNBlackRecoil` del zip en `Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods\`.
-2. Eso es el nivel 1. Para otro, copia `niveles\2\nivel.lua` o `niveles\3\nivel.lua` del zip en `RoNBlackRecoil\Scripts\` y reemplaza el archivo.
+2. Eso es VETERANO. Para Cadete o Rookie, copia `niveles\2\nivel.lua` o `niveles\3\nivel.lua` del zip en `RoNBlackRecoil\Scripts\` y reemplaza el archivo.
 
 Para desinstalar, borra la carpeta `RoNBlackRecoil`.
+
+### Compatibilidad
+
+Probado en la build de Steam 27084019. Funciona con [RoN Black](https://github.com/AXC000001/RoN-Black), pero no lo necesita. No lo combines con otros mods de retroceso. No probado en multijugador.
+
+</details>
