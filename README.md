@@ -20,7 +20,7 @@ Only your own weapon is affected. AI recoil is not touched, so it can be used to
 
 Requires [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (tested with 4.0.0). Install it in `Ready Or Not\ReadyOrNot\Binaries\Win64`.
 
-Download the zip from [Releases](https://github.com/AXC000001/RoN-Recoil-System/releases). The zip works both ways: as a FOMOD installer for Mod Organizer 2, or by copying a folder.
+Download the zip from [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases). The zip works both ways: as a FOMOD installer for Mod Organizer 2, or by copying a folder.
 
 | Level | Strength |
 |---|---|
@@ -73,7 +73,7 @@ Es compatible con [RoN Black](https://github.com/AXC000001/RoN-Black), pero no l
 
 ### Instalación
 
-Necesita [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (probado con 4.0.0), instalado en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Releases](https://github.com/AXC000001/RoN-Recoil-System/releases). Niveles: 1 básico (x1,00), 2 fuerte (x1,35), 3 muy fuerte (x1,80).
+Necesita [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (probado con 4.0.0), instalado en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases). Niveles: 1 básico (x1,00), 2 fuerte (x1,35), 3 muy fuerte (x1,80).
 
 **Con Mod Organizer 2**
 
