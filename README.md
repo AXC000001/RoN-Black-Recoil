@@ -1,5 +1,7 @@
 # RoN Black Recoil
 
+![RoN Black Recoil](media/portada.png)
+
 Recoil overhaul for **Ready or Not**. Your officer is trained: the muzzle no longer climbs forever. Each shot kicks the view in a random direction around your point of aim, and the kicks grow the longer you keep firing. Requires UE4SS.
 
 *Español más abajo.*
