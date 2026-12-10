@@ -4,6 +4,8 @@
 
 Recoil overhaul for **Ready or Not**. Your officer is trained: the muzzle no longer climbs forever. Each shot kicks the view in a random direction around your point of aim, and the kicks grow the longer you keep firing. Requires UE4SS.
 
+**[Download on Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657)**
+
 *Español más abajo.*
 
 ## What it does
@@ -22,7 +24,7 @@ Only your own weapon is affected. AI recoil is not touched, so it can be used to
 
 Requires [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (tested with 4.0.0). Install it in `Ready Or Not\ReadyOrNot\Binaries\Win64`.
 
-Download the zip from [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases). The zip works both ways: as a FOMOD installer for Mod Organizer 2, or by copying a folder.
+Download the zip from [Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657) or from [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases). The zip works both ways: as a FOMOD installer for Mod Organizer 2, or by copying a folder.
 
 | Level | Strength | Kick aiming / hip | Control |
 |---|---|---|---|
@@ -77,7 +79,7 @@ Es compatible con [RoN Black](https://github.com/AXC000001/RoN-Black), pero no l
 
 ### Instalación
 
-Necesita [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (probado con 4.0.0), instalado en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases).
+Necesita [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) (probado con 4.0.0), instalado en `Ready Or Not\ReadyOrNot\Binaries\Win64`. El zip se descarga de [Nexus Mods](https://www.nexusmods.com/readyornot/mods/9657) o de [Releases](https://github.com/AXC000001/RoN-Black-Recoil/releases).
 
 | Nivel | Intensidad | Culatazo apuntando / cadera | Control |
 |---|---|---|---|
