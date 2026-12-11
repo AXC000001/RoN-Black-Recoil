@@ -1,4 +1,4 @@
-param([string]$Version = "0.1.1")
+param([string]$Version = "0.2.0")
 # Empaqueta RoN Black Recoil en un instalador FOMOD bilingüe con tres niveles de intensidad.
 $ErrorActionPreference = 'Stop'
 $T = (Resolve-Path "$PSScriptRoot\..").Path
@@ -77,7 +77,7 @@ Manual:
 1. Install UE4SS in Ready Or Not\ReadyOrNot\Binaries\Win64
 2. Copy the "RoNBlackRecoil" folder into Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods
 3. Optional, for level 2 or 3: copy niveles\2 or niveles\3\nivel.lua into RoNBlackRecoil\Scripts (replace).
-To uninstall, delete the RoNBlackRecoil folder. F7 turns the mod on and off in game.
+To uninstall, delete the RoNBlackRecoil folder. F7 turns the mod on and off in game (change tecla in Scripts\config.lua if it clashes).
 
 ES - Requiere UE4SS.
 
@@ -88,7 +88,7 @@ Manual:
 1. Instala UE4SS en Ready Or Not\ReadyOrNot\Binaries\Win64
 2. Copia la carpeta "RoNBlackRecoil" en Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods
 3. Opcional, para el nivel 2 o 3: copia niveles\2 o niveles\3\nivel.lua en RoNBlackRecoil\Scripts (reemplazar).
-Para desinstalar, borra la carpeta RoNBlackRecoil. F7 activa o desactiva el mod en partida.
+Para desinstalar, borra la carpeta RoNBlackRecoil. F7 activa o desactiva el mod en partida (cambia tecla en Scripts\config.lua si choca).
 "@ | Set-Content "$out\README - LEEME.txt" -Encoding utf8NoBOM
 
 # Validación: XML bien formado y todo lo referenciado existe

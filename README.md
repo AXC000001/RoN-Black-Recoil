@@ -38,6 +38,8 @@ Fire with control and stay tight. Hold the trigger and fight for every round.
 - **Sustained fire builds up:** controlled pairs stay tight, full auto or trigger spam opens up. Pausing cools the weapon down.
 - **Aiming vs hip fire:** from the hip it opens much faster and wider, best kept for close quarters.
 - **Dry firing** an empty magazine does not kick.
+- **Stance matters:** crouching kicks less, shooting on the move kicks more.
+- **Attachments matter:** muzzle, grip, stock and the rest change the kick using their own in-game values.
 
 **🎯 Every weapon type has its own feel**
 
@@ -50,6 +52,7 @@ Fire with control and stay tight. Hold the trigger and fight for every round.
 - **Sights stay put:** while aiming, the weapon model and the game's camera shake no longer push the sights off centre.
 - **Softer camera shake** from the hip on the harshest weapons (LAR Grizzly, Python, M14, Mossberg 590M and others that share their shake).
 - Only **your** weapon changes. AI recoil is not touched.
+- **Your own toggle key:** F7 by default; set `tecla` in `config.lua` if it clashes with another mod.
 
 <a id="levels"></a>
 
@@ -128,7 +131,9 @@ Free and open source under [GPL-3.0](LICENSE). Ready or Not and its assets belon
 - Pistolas, magnum, subfusiles, fusiles, escopetas y no letales tienen sus propios valores, según el retroceso original de cada arma.
 - Al apuntar, ni el modelo del arma ni la sacudida de cámara del juego sacan la mira del centro. Desde la cadera, la sacudida es más suave en las armas más bruscas.
 - Solo cambia **tu** arma; la IA no se toca.
-- **F7** activa o desactiva el mod en partida.
+- Agachado el culatazo es menor; disparando en movimiento, mayor.
+- Los accesorios del arma (boca, empuñadura, culata y demás) cambian el culatazo según sus valores del juego.
+- **F7** activa o desactiva el mod en partida. Si choca con otro mod, cambia `tecla` en `config.lua`.
 
 ### Niveles
 

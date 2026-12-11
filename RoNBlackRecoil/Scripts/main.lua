@@ -1,6 +1,6 @@
 -- RoN Black Recoil. Requiere UE4SS. Licencia GPL-3.0.
 -- Culatazos aleatorios alrededor del punto de mira, que crecen con el fuego seguido.
--- F7 activa o desactiva el mod en partida, para compararlo con el original.
+-- Una tecla (F7, configurable) activa o desactiva el mod en partida, para comparar.
 
 local cfg = require("config")
 local intensidad = require("nivel") -- multiplica todos los radios
@@ -12,7 +12,11 @@ local actualP, actualY = 0.0, 0.0     -- desvío ya aplicado a la cámara
 local ultimoTiempo = os.clock()
 local ultimoDisparo = 0.0
 local jugador = nil
+local ultimaBusqueda = nil
 local originales = {} -- retroceso original de cada arma tocada
+local mano = {}       -- lo ya preparado del arma en mano
+local disparos = 0    -- disparos propios, para saber si hay sacudidas nuevas
+local REPASO = 0.25   -- segundos entre repasos del arma en mano
 -- Balas del arma en mano justo antes del disparo, para ignorar el clic en vacío
 local armaVista, balasVistas = nil, 0
 
@@ -27,6 +31,10 @@ end
 local function jugadorLocal()
     if valido(jugador) and jugador:IsLocalPlayer() then return jugador end
     jugador = nil
+    -- En menús no hay jugador: buscarlo en cada paso sería gastar por nada
+    local ahora = os.clock()
+    if ultimaBusqueda and ahora - ultimaBusqueda < 0.5 then return nil end
+    ultimaBusqueda = ahora
     for _, p in ipairs(FindAllOf("PlayerCharacter") or {}) do
         if p:IsValid() and p:IsLocalPlayer() then
             jugador = p
@@ -94,7 +102,8 @@ end
 local function anularVanilla(arma, repasar)
     if not cfg.quitarVanilla or not valido(arma) then return end
     local clave = arma:GetFullName()
-    local nueva = not originales[clave]
+    -- En otra misión puede haber un arma nueva con el mismo nombre que una ya borrada
+    local nueva = not originales[clave] or not valido(originales[clave].arma)
     if nueva then
         originales[clave] = {
             arma = arma,
@@ -134,32 +143,33 @@ local function anularVanilla(arma, repasar)
     arma.RecoilRotationBuildup.Yaw = 0.0
     arma.RecoilRotationBuildup.Roll = 0.0
     if nueva or repasar then escribirPatron(arma, nil) end
+    return originales[clave]
 end
 
 -- El golpe de inclinación de cada bala se acumula en automático y levanta la mira
 -- del arma. Se quita solo al apuntar; desde la cadera queda el original.
-local function ajustarAngulo(arma, apuntando)
-    local o = originales[arma:GetFullName()]
+local function ajustarAngulo(arma, o, apuntando)
     if o then arma.RecoilAngleStrength = apuntando and o.angulo * cfg.inclinacionApuntando or o.angulo end
 end
 
 -- Al apuntar, el modelo del arma no se mueve: la mira se queda en el centro y toda
 -- la dificultad la ponen los culatazos de cámara. Desde la cadera queda el original.
-local function aquietarModelo(arma, apuntando)
-    local o = originales[arma:GetFullName()]
-    if not o or not cfg.modeloQuietoApuntando then return end
-    if not apuntando then
-        arma.bCalculateProcRecoil = o.calculaModelo
-        return
+local function aquietarModelo(arma, o, apuntando)
+    if o and cfg.modeloQuietoApuntando then
+        arma.bCalculateProcRecoil = not apuntando and o.calculaModelo
     end
-    arma.bCalculateProcRecoil = false
-    -- Lo que ya estuviera desplazado vuelve a su sitio
-    for _, v in ipairs({ arma.ProcRecoil_Trans, arma.ProcRecoil_Trans_Buildup }) do
-        v.X, v.Y, v.Z = 0.0, 0.0, 0.0
-    end
-    for _, r in ipairs({ arma.ProcRecoil_Rot, arma.ProcRecoil_Rot_Buildup }) do
-        r.Pitch, r.Yaw, r.Roll = 0.0, 0.0, 0.0
-    end
+end
+
+-- Lo que ya estuviera desplazado vuelve a su sitio. Se hace en cada paso al apuntar.
+local function vaciarModelo(arma)
+    local v = arma.ProcRecoil_Trans
+    v.X, v.Y, v.Z = 0.0, 0.0, 0.0
+    v = arma.ProcRecoil_Trans_Buildup
+    v.X, v.Y, v.Z = 0.0, 0.0, 0.0
+    local r = arma.ProcRecoil_Rot
+    r.Pitch, r.Yaw, r.Roll = 0.0, 0.0, 0.0
+    r = arma.ProcRecoil_Rot_Buildup
+    r.Pitch, r.Yaw, r.Roll = 0.0, 0.0, 0.0
 end
 
 local function restaurarVanilla()
@@ -198,8 +208,14 @@ end
 -- mueve: cabeceo, giro y desplazamiento; inclina: Roll; zoom: FOV (estos dos no
 -- sacan la mira del centro)
 local function escalarSacudida(tipo, mueve, inclina, zoom)
+    -- Buscar entre todos los objetos del juego cuesta, y solo aparecen sacudidas
+    -- nuevas al disparar: sin disparos desde la última búsqueda vale la lista anterior.
+    if tipo.buscadoEn ~= disparos then
+        tipo.buscadoEn = disparos
+        tipo.creadas = FindAllOf(tipo.nombre) or {}
+    end
     local objetos = { tipo.plantilla }
-    for _, s in ipairs(FindAllOf(tipo.nombre) or {}) do objetos[#objetos + 1] = s end
+    for _, s in ipairs(tipo.creadas) do objetos[#objetos + 1] = s end
     for _, s in ipairs(objetos) do
         if valido(s) then
             for i, a in ipairs(amplitudes(s)) do
@@ -215,7 +231,7 @@ local function suavizarSacudida(arma, apuntando)
     if not valido(clase) then return end
     local nombre = clase:GetFName():ToString()
     local tipo = sacudidas[nombre]
-    if not tipo then
+    if not tipo or not valido(tipo.plantilla) then
         local plantilla = clase:GetCDO()
         tipo = { nombre = nombre, plantilla = plantilla, amplitud = {}, animacion = plantilla.AnimScale }
         for i, a in ipairs(amplitudes(plantilla)) do tipo.amplitud[i] = a.Amplitude end
@@ -238,7 +254,72 @@ local function restaurarSacudidas()
     sacudidas = {}
 end
 
-local function culatazo(perfil, apuntando, intervalo)
+local function limitar(x, minimo, maximo)
+    return math.max(minimo, math.min(maximo, x))
+end
+
+-- Cada ranura del arma guarda el accesorio puesto, con sus multiplicadores de retroceso
+local RANURAS = { "MuzzleAttachment", "UnderbarrelAttachment", "OverbarrelAttachment",
+                  "StockAttachment", "GripAttachment", "IlluminatorAttachment", "AmmunitionAttachment" }
+local accesoriosVistos = {} -- último resumen escrito en el registro, por arma
+
+local function factorAccesorios(arma)
+    if not cfg.accesorios then return 1.0, 1.0 end
+    local vertical, horizontal, detalle = 1.0, 1.0, {}
+    for _, ranura in ipairs(RANURAS) do
+        local a = arma[ranura]
+        if valido(a) then
+            local v, h = a.VerticalRecoilMultiplier, a.HorizontalRecoilMultiplier
+            -- 0 o menos se toma como "no afecta"
+            if v <= 0 then v = 1.0 end
+            if h <= 0 then h = 1.0 end
+            vertical, horizontal = vertical * v, horizontal * h
+            if v ~= 1.0 or h ~= 1.0 then
+                detalle[#detalle + 1] = string.format("%s %.2f/%.2f", (ranura:gsub("Attachment", "")), v, h)
+            end
+        end
+    end
+    local minimo, maximo = cfg.limiteAccesorios[1], cfg.limiteAccesorios[2]
+    vertical, horizontal = limitar(vertical, minimo, maximo), limitar(horizontal, minimo, maximo)
+
+    local clave = arma:GetFullName()
+    local resumen = string.format("vertical x%.2f, horizontal x%.2f (%s)", vertical, horizontal,
+        #detalle > 0 and table.concat(detalle, ", ") or "ninguno cambia el retroceso")
+    if accesoriosVistos[clave] ~= resumen then
+        accesoriosVistos[clave] = resumen
+        log("accesorios: " .. (clave:match("^%S+") or clave) .. " | " .. resumen)
+    end
+    return vertical, horizontal
+end
+
+-- Agachado se controla mejor; en movimiento, peor
+local function factorPostura(p)
+    if not cfg.postura then return 1.0 end
+    local agachado = p.bIsCrouched
+    agachado = agachado == true or agachado == 1
+    local v = p:GetVelocity()
+    local rapidez = math.sqrt(v.X * v.X + v.Y * v.Y)
+    local parte = limitar((rapidez - 20.0) / (cfg.velocidadPlena - 20.0), 0.0, 1.0)
+    local factor = (agachado and cfg.agachado or 1.0) * (1.0 + (cfg.enMovimiento - 1.0) * parte)
+    if cfg.depurar then
+        log(string.format("postura: agachado %s, velocidad %.0f, x%.2f", tostring(agachado), rapidez, factor))
+    end
+    return factor
+end
+
+-- Si el juego cambia y una lectura falla, el culatazo sale igual, sin ese ajuste
+local avisados = {}
+local function seguro(nombre, funcion, objeto)
+    local ok, a, b = pcall(funcion, objeto)
+    if ok then return a, b end
+    if not avisados[nombre] then
+        avisados[nombre] = true
+        log("no se pudo leer " .. nombre .. ": " .. tostring(a))
+    end
+    return 1.0, 1.0
+end
+
+local function culatazo(perfil, apuntando, intervalo, ajusteP, ajusteY)
     local porDisparo = apuntando and perfil.calor or perfil.calorCad
     porDisparo = porDisparo * math.max(cfg.calorMinimoPorCadencia, math.min(1.0, intervalo / cfg.intervaloNormal))
     local tope = apuntando and perfil.apuntar or perfil.cadera
@@ -247,8 +328,8 @@ local function culatazo(perfil, apuntando, intervalo)
     -- Ocho direcciones (cruz y diagonales) con un poco de ruido
     local angulo = math.random(0, 7) * math.pi / 4 + (math.random() - 0.5) * 0.3
     local fuerza = radio * (0.4 + 0.6 * math.random())
-    objetivoP = math.sin(angulo) * fuerza
-    objetivoY = math.cos(angulo) * fuerza
+    objetivoP = math.sin(angulo) * fuerza * ajusteP
+    objetivoY = math.cos(angulo) * fuerza * ajusteY
 
     calor = math.min(1.0, calor + porDisparo)
 end
@@ -276,7 +357,10 @@ local function alDisparar(contexto)
 
     local perfil = perfilDe(arma)
     anularVanilla(arma, true)
-    culatazo(perfil, p.bAiming, intervalo)
+    disparos = disparos + 1
+    local vertical, horizontal = seguro("accesorios", factorAccesorios, arma)
+    local postura = seguro("postura", factorPostura, p)
+    culatazo(perfil, p.bAiming, intervalo, vertical * postura, horizontal * postura)
 end
 
 local function cadaPaso()
@@ -287,31 +371,42 @@ local function cadaPaso()
 
     local p = jugadorLocal()
     if not p then
+        mano = {}
         calor, objetivoP, objetivoY, actualP, actualY = 0.0, 0.0, 0.0, 0.0, 0.0
         return
     end
 
     local enMano = p:GetEquippedWeapon()
+    local direccion = nil
     if valido(enMano) then
-        armaVista, balasVistas = enMano:GetAddress(), enMano:GetAmmo()
+        direccion = enMano:GetAddress()
+        armaVista, balasVistas = direccion, enMano:GetAmmo()
     end
 
     if not activo then return end
 
-    local perfil = nil
-    if valido(enMano) then
-        perfil = perfilDe(enMano)
-        anularVanilla(enMano)
-        ajustarAngulo(enMano, p.bAiming)
-        aquietarModelo(enMano, p.bAiming)
-        suavizarSacudida(enMano, p.bAiming) -- antes del primer disparo
+    if direccion then
+        local apuntando = p.bAiming
+        -- Preparar el arma solo al cambiarla, al apuntar o dejar de hacerlo, y de
+        -- vez en cuando por si el juego reescribe algún valor
+        if direccion ~= mano.direccion or apuntando ~= mano.apuntando or ahora >= mano.repaso then
+            mano.direccion, mano.apuntando, mano.repaso = direccion, apuntando, ahora + REPASO
+            mano.perfil = perfilDe(enMano)
+            mano.original = anularVanilla(enMano)
+            ajustarAngulo(enMano, mano.original, apuntando)
+            aquietarModelo(enMano, mano.original, apuntando)
+            suavizarSacudida(enMano, apuntando) -- antes del primer disparo
+        end
+        if apuntando and mano.original and cfg.modeloQuietoApuntando then vaciarModelo(enMano) end
+    else
+        mano = {}
     end
     -- Subida que el juego tenga pendiente de aplicar
     if cfg.quitarVanilla then
         local pendiente = p.PendingRecoil
         pendiente.Pitch, pendiente.Yaw, pendiente.Roll = 0.0, 0.0, 0.0
     end
-    local enfria = perfil and perfil.enfria or cfg.categorias.fusil.enfria
+    local enfria = mano.perfil and mano.perfil.enfria or cfg.categorias.fusil.enfria
     calor = math.max(0.0, calor - enfria * dt)
 
     local retorno = math.exp(-cfg.velocidadRetorno * dt)
@@ -349,9 +444,10 @@ LoopInGameThreadWithDelay(8, function()
     return false
 end)
 
-RegisterKeyBind(Key.F7, function()
+local function alternar()
     ExecuteInGameThread(function()
         activo = not activo
+        mano = {}
         calor, objetivoP, objetivoY, actualP, actualY = 0.0, 0.0, 0.0, 0.0, 0.0
         if not activo then
             restaurarVanilla()
@@ -359,6 +455,34 @@ RegisterKeyBind(Key.F7, function()
         end
         log(activo and "activado" or "desactivado (retroceso original)")
     end)
-end)
+end
 
-log(string.format("cargado (intensidad x%.2f). F7 para activar o desactivar.", intensidad))
+-- "F7", "F10", "CTRL+F7", "SHIFT+ALT+K"... Devuelve nil si no se entiende.
+local MODIFICADORES = { CTRL = "CONTROL", CONTROL = "CONTROL", SHIFT = "SHIFT", ALT = "ALT" }
+local function leerTecla(texto)
+    local tecla, mods = nil, {}
+    for parte in tostring(texto):upper():gmatch("[^+%s]+") do
+        if MODIFICADORES[parte] then
+            mods[#mods + 1] = ModifierKey[MODIFICADORES[parte]]
+        elseif tecla or not Key[parte] then
+            return nil
+        else
+            tecla = Key[parte]
+        end
+    end
+    return tecla, mods
+end
+
+local nombreTecla = tostring(cfg.tecla or "F7"):upper()
+local tecla, mods = leerTecla(nombreTecla)
+if not tecla then
+    log("tecla no reconocida en config.lua: " .. nombreTecla .. ". Se usa F7.")
+    nombreTecla, tecla, mods = "F7", Key.F7, {}
+end
+if #mods > 0 then
+    RegisterKeyBind(tecla, mods, alternar)
+else
+    RegisterKeyBind(tecla, alternar)
+end
+
+log(string.format("cargado (intensidad x%.2f). %s para activar o desactivar.", intensidad, nombreTecla))

@@ -33,7 +33,9 @@ Code comments and names are in Spanish. The glossary below helps.
 | `perfilDe` ("profile of") | Picks the weapon category and scales it by the weapon's original recoil |
 | `anularVanilla` ("cancel vanilla") | Saves the weapon's recoil values, then zeroes them |
 | `ajustarAngulo` | Removes the per-shot tilt of the weapon model while aiming |
-| `restaurarVanilla` | Puts the original values back (F7) |
+| `restaurarVanilla` | Puts the original values back (toggle key) |
+| `factorAccesorios` | Multiplies the kick by the recoil values of the fitted attachments |
+| `factorPostura` | Less kick crouched, more while moving |
 | `suavizarSacudida` / `restaurarSacudidas` | Softens and restores the camera shake |
 | `culatazo` ("kick") | Picks one of 8 directions and a strength, and adds heat |
 | `alDisparar` ("on fire") | Runs on every shot of your equipped weapon |
@@ -43,7 +45,8 @@ The flow:
 
 1. A hook on `/Script/ReadyOrNot.BaseMagazineWeapon:Server_OnFire` reports each shot (`OnFire` is hooked too, as a backup).
 2. `culatazo` sets a target offset: `radius = minimo + (limit - minimo) * heat`, where the limit is `apuntar` or `cadera`.
-3. `cadaPaso` moves the camera towards that target and lets it fall back to zero. Only the difference is added, so your mouse keeps working and the view ends where you were aiming.
+3. The weapon in your hands is set up again only when you switch it, start or stop aiming, and every 0.25 s.
+4. `cadaPaso` moves the camera towards that target and lets it fall back to zero. Only the difference is added, so your mouse keeps working and the view ends where you were aiming.
 
 ## Tuning (`config.lua`)
 
@@ -62,6 +65,10 @@ Other settings:
 
 | Setting | Meaning |
 |---|---|
+| `tecla` | Toggle key, such as `F7`, `NUM_ZERO` or `CTRL+F7`; an unknown name falls back to F7 |
+| `accesorios`, `limiteAccesorios` | Whether attachments count, and the lowest and highest total multiplier |
+| `postura`, `agachado`, `enMovimiento`, `velocidadPlena` | Stance multipliers; `velocidadPlena` is the speed (cm/s) at which movement counts fully |
+| `depurar` | `true` logs the stance used on every shot |
 | `porNombre` | Forces a category for weapons whose class name contains the text |
 | `intervaloNormal`, `calorMinimoPorCadencia` | Make very fast guns heat up less per bullet |
 | `sacudida` | Camera shake scale by shake class name, without `_C` (1.0 = original) |
@@ -77,10 +84,11 @@ Other settings:
    - Manual install: `Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods\RoNBlackRecoil\`
    - MO2: `<your MO2 instance>\mods\RoN Black Recoil\Binaries\Win64\ue4ss\Mods\RoNBlackRecoil\`
 2. Restart the game and go to the shooting range.
-3. Press **F7** to compare with vanilla.
+3. Press **F7** (or your own key) to compare with vanilla.
 4. Check `Binaries\Win64\ue4ss\UE4SS.log` for `[RoNBlackRecoil]` lines:
    - `cargado` (loaded) shows the intensity.
    - `perfil:` (profile) shows the weapon class, category and limits.
+   - `accesorios:` (attachments) shows the multipliers found on the weapon.
    - `error` shows what failed.
 
 ## Build the zip
@@ -138,7 +146,9 @@ Cómo cambiar el mod, probarlo y empaquetarlo.
 | `perfilDe` | Elige la categoría del arma y la escala según su retroceso original |
 | `anularVanilla` | Guarda los valores de retroceso del arma y los pone a cero |
 | `ajustarAngulo` | Quita la inclinación del modelo del arma al apuntar |
-| `restaurarVanilla` | Devuelve los valores originales (F7) |
+| `restaurarVanilla` | Devuelve los valores originales (tecla de activar) |
+| `factorAccesorios` | Multiplica el culatazo por los valores de retroceso de los accesorios puestos |
+| `factorPostura` | Menos culatazo agachado, más en movimiento |
 | `suavizarSacudida` / `restaurarSacudidas` | Suaviza y restaura la sacudida de cámara |
 | `culatazo` | Elige una de 8 direcciones y una fuerza, y sube el calor |
 | `alDisparar` | Corre en cada disparo de tu arma en mano |
@@ -148,11 +158,12 @@ El recorrido:
 
 1. Un hook en `/Script/ReadyOrNot.BaseMagazineWeapon:Server_OnFire` avisa de cada disparo (también se engancha `OnFire`, de respaldo).
 2. `culatazo` fija un desvío objetivo: `radio = minimo + (tope - minimo) * calor`, donde el tope es `apuntar` o `cadera`.
-3. `cadaPaso` mueve la cámara hacia ese objetivo y lo deja volver a cero. Solo suma la diferencia, así que el ratón sigue funcionando y la vista termina donde apuntabas.
+3. El arma en mano solo se vuelve a preparar al cambiarla, al apuntar o dejar de hacerlo, y cada 0,25 s.
+4. `cadaPaso` mueve la cámara hacia ese objetivo y lo deja volver a cero. Solo suma la diferencia, así que el ratón sigue funcionando y la vista termina donde apuntabas.
 
 ## Ajustes (`config.lua`)
 
-Cada valor está explicado en los comentarios del propio archivo. Hay una fila por categoría (`pistola`, `magnum`, `subfusil`, `fusil`, `escopeta`, `noLetal`), y además `porNombre`, la cadencia, la sacudida de cámara, la velocidad del golpe y del retorno, `inclinacionApuntando`, `modeloQuietoApuntando`, `inclinacionSacudidaApuntando` y `quitarVanilla`. En `sacudida` se usa el nombre de la clase de sacudida sin `_C`.
+Cada valor está explicado en los comentarios del propio archivo. Hay una fila por categoría (`pistola`, `magnum`, `subfusil`, `fusil`, `escopeta`, `noLetal`), y además `tecla`, los accesorios, la postura, `depurar`, `porNombre`, la cadencia, la sacudida de cámara, la velocidad del golpe y del retorno, `inclinacionApuntando`, `modeloQuietoApuntando`, `inclinacionSacudidaApuntando` y `quitarVanilla`. En `sacudida` se usa el nombre de la clase de sacudida sin `_C`.
 
 ## Probar tus cambios
 
@@ -160,8 +171,8 @@ Cada valor está explicado en los comentarios del propio archivo. Hay una fila p
    - Manual: `Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods\RoNBlackRecoil\`
    - MO2: `<tu instancia de MO2>\mods\RoN Black Recoil\Binaries\Win64\ue4ss\Mods\RoNBlackRecoil\`
 2. Reinicia el juego y ve al campo de tiro.
-3. Pulsa **F7** para comparar con el original.
-4. Busca las líneas `[RoNBlackRecoil]` en `Binaries\Win64\ue4ss\UE4SS.log`: `cargado` muestra la intensidad, `perfil:` la clase del arma, su categoría y sus topes, y `error` lo que falló.
+3. Pulsa **F7** (o tu tecla) para comparar con el original.
+4. Busca las líneas `[RoNBlackRecoil]` en `Binaries\Win64\ue4ss\UE4SS.log`: `cargado` muestra la intensidad, `perfil:` la clase del arma, su categoría y sus topes, `accesorios:` los multiplicadores encontrados, y `error` lo que falló.
 
 ## Armar el zip
 

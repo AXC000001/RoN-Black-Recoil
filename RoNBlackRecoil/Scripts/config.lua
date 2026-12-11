@@ -9,6 +9,24 @@
 --   referencia subida original "normal" en la categoría, para medir la potencia
 --   potencia   límites del multiplicador por potencia {menos potente, más potente}
 return {
+    -- Tecla para activar o desactivar el mod en partida. Si choca con otro mod, cámbiala:
+    -- "F7", "F10", "NUM_ZERO", "CTRL+F7", "SHIFT+ALT+K"... Reinicia el juego al cambiarla.
+    -- (Al actualizar el mod este archivo se reemplaza.)
+    tecla = "F7",
+
+    -- Los accesorios del arma cambian el culatazo según sus propios valores del juego.
+    accesorios = true,
+    limiteAccesorios = { 0.75, 1.30 }, -- lo máximo que pueden reducir o aumentar
+
+    -- Postura: multiplica el culatazo. 1.0 = sin efecto.
+    postura = true,
+    agachado = 0.80,        -- agachado
+    enMovimiento = 1.30,    -- caminando o corriendo
+    velocidadPlena = 250.0, -- velocidad (cm/s) con la que el movimiento pesa por completo
+
+    -- true = escribe en UE4SS.log la postura de cada disparo, para ajustar valores
+    depurar = false,
+
     categorias = {
         pistola  = { minimo = 0.90, apuntar = 2.35, cadera = 3.80, calor = 0.24, calorCad = 0.34,
                      enfria = 0.42, referencia = 2.0, potencia = { 0.95, 1.22 } },
