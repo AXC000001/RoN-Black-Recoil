@@ -1,4 +1,4 @@
-param([string]$Version = "0.1.0")
+param([string]$Version = "0.1.1")
 # Empaqueta RoN Black Recoil en un instalador FOMOD bilingüe con tres niveles de intensidad.
 $ErrorActionPreference = 'Stop'
 $T = (Resolve-Path "$PSScriptRoot\..").Path

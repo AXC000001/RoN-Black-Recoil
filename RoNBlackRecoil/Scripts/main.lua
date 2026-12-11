@@ -102,7 +102,13 @@ local function anularVanilla(arma, repasar)
             yaw = arma.RecoilMultiplierYaw,
             primero = arma.FirstShotRecoil,
             patron = leerPatron(arma),
+            ladoArma = arma.RecoilPositionBuildup.X,
+            fondoArma = arma.RecoilPositionBuildup.Y,
             alturaArma = arma.RecoilPositionBuildup.Z,
+            empuje = arma.RecoilFireADSModifier,
+            empujeAngulo = arma.RecoilAngleADSModifier,
+            empujeAcumulado = arma.RecoilBuildupADSModifier,
+            calculaModelo = arma.bCalculateProcRecoil,
             giroPitch = arma.RecoilRotationBuildup.Pitch,
             giroYaw = arma.RecoilRotationBuildup.Yaw,
             giroRoll = arma.RecoilRotationBuildup.Roll,
@@ -112,8 +118,17 @@ local function anularVanilla(arma, repasar)
     arma.RecoilMultiplierPitch = 0.0
     arma.RecoilMultiplierYaw = 0.0
     arma.FirstShotRecoil = 0.0
-    -- El arma en pantalla (y su mira) no debe ir subiendo con el fuego seguido
+    -- El arma en pantalla (y su mira) no debe irse desplazando con el fuego seguido:
+    -- ni subir (Z), ni acercarse a la cara (Y), ni irse de lado (X)
+    arma.RecoilPositionBuildup.X = 0.0
+    arma.RecoilPositionBuildup.Y = 0.0
     arma.RecoilPositionBuildup.Z = 0.0
+    -- Multiplicadores que el juego usa solo al apuntar: sin movimiento del modelo
+    if cfg.modeloQuietoApuntando then
+        arma.RecoilFireADSModifier = 0.0
+        arma.RecoilAngleADSModifier = 0.0
+        arma.RecoilBuildupADSModifier = 0.0
+    end
     -- Tampoco girarlo. En el espacio del modelo, Roll es lo que levanta el cañón.
     arma.RecoilRotationBuildup.Pitch = 0.0
     arma.RecoilRotationBuildup.Yaw = 0.0
@@ -128,13 +143,38 @@ local function ajustarAngulo(arma, apuntando)
     if o then arma.RecoilAngleStrength = apuntando and o.angulo * cfg.inclinacionApuntando or o.angulo end
 end
 
+-- Al apuntar, el modelo del arma no se mueve: la mira se queda en el centro y toda
+-- la dificultad la ponen los culatazos de cámara. Desde la cadera queda el original.
+local function aquietarModelo(arma, apuntando)
+    local o = originales[arma:GetFullName()]
+    if not o or not cfg.modeloQuietoApuntando then return end
+    if not apuntando then
+        arma.bCalculateProcRecoil = o.calculaModelo
+        return
+    end
+    arma.bCalculateProcRecoil = false
+    -- Lo que ya estuviera desplazado vuelve a su sitio
+    for _, v in ipairs({ arma.ProcRecoil_Trans, arma.ProcRecoil_Trans_Buildup }) do
+        v.X, v.Y, v.Z = 0.0, 0.0, 0.0
+    end
+    for _, r in ipairs({ arma.ProcRecoil_Rot, arma.ProcRecoil_Rot_Buildup }) do
+        r.Pitch, r.Yaw, r.Roll = 0.0, 0.0, 0.0
+    end
+end
+
 local function restaurarVanilla()
     for _, o in pairs(originales) do
         if valido(o.arma) then
             o.arma.RecoilMultiplierPitch = o.pitch
             o.arma.RecoilMultiplierYaw = o.yaw
             o.arma.FirstShotRecoil = o.primero
+            o.arma.RecoilPositionBuildup.X = o.ladoArma
+            o.arma.RecoilPositionBuildup.Y = o.fondoArma
             o.arma.RecoilPositionBuildup.Z = o.alturaArma
+            o.arma.RecoilFireADSModifier = o.empuje
+            o.arma.RecoilAngleADSModifier = o.empujeAngulo
+            o.arma.RecoilBuildupADSModifier = o.empujeAcumulado
+            o.arma.bCalculateProcRecoil = o.calculaModelo
             o.arma.RecoilRotationBuildup.Pitch = o.giroPitch
             o.arma.RecoilRotationBuildup.Yaw = o.giroYaw
             o.arma.RecoilRotationBuildup.Roll = o.giroRoll
@@ -146,6 +186,8 @@ local function restaurarVanilla()
 end
 
 -- Sacudida de cámara del juego: se escala la plantilla de cada tipo y las ya creadas.
+-- Al disparar seguido deja la vista inclinada y la mira del arma fuera del centro, así
+-- que apuntando se quita lo que la desplaza. Desde la cadera queda la normal.
 local sacudidas = {} -- valores originales de cada tipo tocado
 
 local function amplitudes(s)
@@ -153,34 +195,46 @@ local function amplitudes(s)
              s.LocOscillation.X, s.LocOscillation.Y, s.LocOscillation.Z, s.FOVOscillation }
 end
 
-local function escalarSacudida(tipo, factor)
+-- mueve: cabeceo, giro y desplazamiento; inclina: Roll; zoom: FOV (estos dos no
+-- sacan la mira del centro)
+local function escalarSacudida(tipo, mueve, inclina, zoom)
     local objetos = { tipo.plantilla }
     for _, s in ipairs(FindAllOf(tipo.nombre) or {}) do objetos[#objetos + 1] = s end
     for _, s in ipairs(objetos) do
         if valido(s) then
-            for i, a in ipairs(amplitudes(s)) do a.Amplitude = tipo.amplitud[i] * factor end
-            s.AnimScale = tipo.animacion * factor
+            for i, a in ipairs(amplitudes(s)) do
+                a.Amplitude = tipo.amplitud[i] * (i == 3 and inclina or i == 7 and zoom or mueve)
+            end
+            s.AnimScale = tipo.animacion * mueve
         end
     end
 end
 
-local function suavizarSacudida(arma)
+local function suavizarSacudida(arma, apuntando)
     local clase = arma.FireCameraShake
     if not valido(clase) then return end
     local nombre = clase:GetFName():ToString()
-    local factor = cfg.sacudida[(nombre:gsub("_C$", ""))]
-    if not factor or sacudidas[nombre] then return end
+    local tipo = sacudidas[nombre]
+    if not tipo then
+        local plantilla = clase:GetCDO()
+        tipo = { nombre = nombre, plantilla = plantilla, amplitud = {}, animacion = plantilla.AnimScale }
+        for i, a in ipairs(amplitudes(plantilla)) do tipo.amplitud[i] = a.Amplitude end
+        sacudidas[nombre] = tipo
+    end
+    local quieta = apuntando and cfg.modeloQuietoApuntando or false
+    if tipo.quieta == quieta then return end -- solo cuando cambia
+    tipo.quieta = quieta
 
-    local plantilla = clase:GetCDO()
-    local tipo = { nombre = nombre, plantilla = plantilla, amplitud = {}, animacion = plantilla.AnimScale }
-    for i, a in ipairs(amplitudes(plantilla)) do tipo.amplitud[i] = a.Amplitude end
-    sacudidas[nombre] = tipo
-    escalarSacudida(tipo, factor)
-    log(string.format("sacudida de camara: %s al %d%%", nombre, math.floor(factor * 100 + 0.5)))
+    local base = cfg.sacudida[(nombre:gsub("_C$", ""))] or 1.0
+    if quieta then
+        escalarSacudida(tipo, 0.0, base * cfg.inclinacionSacudidaApuntando, base)
+    else
+        escalarSacudida(tipo, base, base, base)
+    end
 end
 
 local function restaurarSacudidas()
-    for _, tipo in pairs(sacudidas) do escalarSacudida(tipo, 1.0) end
+    for _, tipo in pairs(sacudidas) do escalarSacudida(tipo, 1.0, 1.0, 1.0) end
     sacudidas = {}
 end
 
@@ -249,7 +303,8 @@ local function cadaPaso()
         perfil = perfilDe(enMano)
         anularVanilla(enMano)
         ajustarAngulo(enMano, p.bAiming)
-        suavizarSacudida(enMano) -- antes del primer disparo
+        aquietarModelo(enMano, p.bAiming)
+        suavizarSacudida(enMano, p.bAiming) -- antes del primer disparo
     end
     -- Subida que el juego tenga pendiente de aplicar
     if cfg.quitarVanilla then

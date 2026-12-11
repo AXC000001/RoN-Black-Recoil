@@ -47,8 +47,8 @@ Fire with control and stay tight. Hold the trigger and fight for every round.
 
 **👁️ Comfort**
 
-- **Sights stay put:** the first-person weapon model no longer drifts upward during bursts.
-- **Softer camera shake** on the harshest weapons (LAR Grizzly, Python, M14, Mossberg 590M and others that share their shake).
+- **Sights stay put:** while aiming, the weapon model and the game's camera shake no longer push the sights off centre.
+- **Softer camera shake** from the hip on the harshest weapons (LAR Grizzly, Python, M14, Mossberg 590M and others that share their shake).
 - Only **your** weapon changes. AI recoil is not touched.
 
 <a id="levels"></a>
@@ -100,7 +100,7 @@ All values are in [`RoNBlackRecoil/Scripts/config.lua`](RoNBlackRecoil/Scripts/c
 Build the installer (the zip is created in `dist\`):
 
 ```powershell
-pwsh -File tools\build-fomod.ps1 -Version 0.1.0
+pwsh -File tools\build-fomod.ps1 -Version 0.1.1
 ```
 
 ## ▌ Shout outs
@@ -126,7 +126,7 @@ Free and open source under [GPL-3.0](LICENSE). Ready or Not and its assets belon
 - Por parejas se mantiene controlado; en automático o spameando el gatillo se abre. Al pausar, se enfría.
 - Desde la cadera se abre mucho más y más rápido que apuntando.
 - Pistolas, magnum, subfusiles, fusiles, escopetas y no letales tienen sus propios valores, según el retroceso original de cada arma.
-- El modelo del arma y su mira ya no trepan en las ráfagas, y la sacudida de cámara es más suave en las armas más bruscas.
+- Al apuntar, ni el modelo del arma ni la sacudida de cámara del juego sacan la mira del centro. Desde la cadera, la sacudida es más suave en las armas más bruscas.
 - Solo cambia **tu** arma; la IA no se toca.
 - **F7** activa o desactiva el mod en partida.
 

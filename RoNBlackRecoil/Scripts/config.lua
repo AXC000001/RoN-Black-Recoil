@@ -50,6 +50,13 @@ return {
     -- 0 = ninguna (la mira no trepa), 1 = original.
     inclinacionApuntando = 0.0,
 
+    -- true = al apuntar el modelo del arma no se mueve al disparar (la mira queda en el
+    -- centro y la dificultad la ponen los culatazos). false = empujón original del juego.
+    modeloQuietoApuntando = true,
+    -- Con lo anterior en true, la sacudida de cámara del juego tampoco mueve la mira al
+    -- apuntar. Esto es cuánto se conserva de su inclinación lateral (0 a 1).
+    inclinacionSacudidaApuntando = 0.4,
+
     -- Anula el retroceso original del juego
     quitarVanilla = true,
 }
