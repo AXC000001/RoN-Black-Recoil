@@ -94,7 +94,7 @@ Other settings:
 ## Build the zip
 
 ```powershell
-pwsh -File tools\build-fomod.ps1 -Version 0.1.1
+pwsh -File tools\build-fomod.ps1 -Version 0.2.0
 ```
 
 The result is in `dist\`. The level names, descriptions and multipliers are at the top of `build-fomod.ps1`; if you change them, update the README too.
@@ -177,7 +177,7 @@ Cada valor está explicado en los comentarios del propio archivo. Hay una fila p
 ## Armar el zip
 
 ```powershell
-pwsh -File tools\build-fomod.ps1 -Version 0.1.1
+pwsh -File tools\build-fomod.ps1 -Version 0.2.0
 ```
 
 El resultado queda en `dist\`. Los nombres, descripciones y multiplicadores de los niveles están al principio de `build-fomod.ps1`; si los cambias, actualiza también el README.
