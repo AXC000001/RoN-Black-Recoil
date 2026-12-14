@@ -36,7 +36,11 @@ Code comments and names are in Spanish. The glossary below helps.
 | `restaurarVanilla` | Puts the original values back (toggle key) |
 | `factorAccesorios` | Multiplies the kick by the recoil values of the fitted attachments |
 | `factorPostura` | Less kick crouched, more while moving |
-| `suavizarSacudida` / `restaurarSacudidas` | Softens and restores the camera shake |
+| `aquietarModelo` / `vaciarModelo` | Keep the weapon model still while aiming, so the sights stay centred |
+| `aquietarAnimacion` / `restaurarMontajes` | Mute the arm fire animation while aiming, per category or weapon |
+| `suavizarSacudida` / `restaurarSacudidas` | Softens and restores the camera shake; while aiming, sets the tilt and FOV pulse |
+| `pulsoLadeo` | Makes each shot tilt once and come back, as long as the time to the next shot |
+| `sacudidaRafaga` | Starts a new shake on every full-auto shot while aiming |
 | `culatazo` ("kick") | Picks one of 8 directions and a strength, and adds heat |
 | `alDisparar` ("on fire") | Runs on every shot of your equipped weapon |
 | `cadaPaso` ("every step") | Runs every 8 ms: cools down and moves the camera |
@@ -75,7 +79,15 @@ Other settings:
 | `velocidadGolpe` / `velocidadRetorno` | How snappy the kick and the return are |
 | `inclinacionApuntando` | Weapon model tilt while aiming (0 = none, 1 = original) |
 | `modeloQuietoApuntando` | `true` keeps the weapon model and the game's camera shake from moving the sights while aiming |
-| `inclinacionSacudidaApuntando` | How much sideways tilt of the camera shake is kept while aiming |
+| `potenciaPorNombre` | Fixed power for weapons whose original recoil doesn't match their calibre |
+| `efectosPorCategoria` | Fixed strength of the tilt and FOV pulse while aiming for a whole category (pistols: 1.00 = 9 mm) |
+| `efectosPorNombre` | Fixed strength of the tilt and FOV pulse while aiming for a weapon, without changing its kick |
+| `ladeoApuntando` | Sideways tilt of the view while aiming, per category. Each shot tilts once to one side and back, alternating sides |
+| `duracionSacudida`, `salidaSacudida` | Shake length and return time used by every weapon while aiming |
+| `zoomApuntando`, `zoomApuntandoCategoria` | Zoom pulse while aiming, the same for every weapon, and per category |
+| `sacudidaPorCalor` | How much those two grow at full heat |
+| `sacudidaRafaga` | Strength of the extra shake started on every full-auto shot while aiming |
+| `animacionQuieta` | Categories (or parts of a weapon name, which win over the category) whose arm fire animation is muted while aiming, and how strongly |
 | `quitarVanilla` | `false` keeps the game's recoil and adds the kicks on top |
 
 ## Test your changes
@@ -94,7 +106,7 @@ Other settings:
 ## Build the zip
 
 ```powershell
-pwsh -File tools\build-fomod.ps1 -Version 0.2.0
+pwsh -File tools\build-fomod.ps1 -Version 0.3.0
 ```
 
 The result is in `dist\`. The level names, descriptions and multipliers are at the top of `build-fomod.ps1`; if you change them, update the README too.
@@ -149,7 +161,11 @@ Cómo cambiar el mod, probarlo y empaquetarlo.
 | `restaurarVanilla` | Devuelve los valores originales (tecla de activar) |
 | `factorAccesorios` | Multiplica el culatazo por los valores de retroceso de los accesorios puestos |
 | `factorPostura` | Menos culatazo agachado, más en movimiento |
-| `suavizarSacudida` / `restaurarSacudidas` | Suaviza y restaura la sacudida de cámara |
+| `aquietarModelo` / `vaciarModelo` | Dejan quieto el modelo del arma al apuntar, para que la mira no se mueva |
+| `aquietarAnimacion` / `restaurarMontajes` | Frenan la animación de disparo de los brazos al apuntar, por categoría o por arma |
+| `suavizarSacudida` / `restaurarSacudidas` | Suaviza y restaura la sacudida de cámara; al apuntar, fija el ladeo y el pulso de zoom |
+| `pulsoLadeo` | Hace que cada disparo ladee una vez y vuelva, en lo que tarda el siguiente |
+| `sacudidaRafaga` | Lanza una sacudida nueva en cada disparo en automático al apuntar |
 | `culatazo` | Elige una de 8 direcciones y una fuerza, y sube el calor |
 | `alDisparar` | Corre en cada disparo de tu arma en mano |
 | `cadaPaso` | Corre cada 8 ms: enfría y mueve la cámara |
@@ -163,7 +179,7 @@ El recorrido:
 
 ## Ajustes (`config.lua`)
 
-Cada valor está explicado en los comentarios del propio archivo. Hay una fila por categoría (`pistola`, `magnum`, `subfusil`, `fusil`, `escopeta`, `noLetal`), y además `tecla`, los accesorios, la postura, `depurar`, `porNombre`, la cadencia, la sacudida de cámara, la velocidad del golpe y del retorno, `inclinacionApuntando`, `modeloQuietoApuntando`, `inclinacionSacudidaApuntando` y `quitarVanilla`. En `sacudida` se usa el nombre de la clase de sacudida sin `_C`.
+Cada valor está explicado en los comentarios del propio archivo. Hay una fila por categoría (`pistola`, `magnum`, `subfusil`, `fusil`, `escopeta`, `lanzagranadas`, `noLetal`), y además `tecla`, los accesorios, la postura, `depurar`, `porNombre`, la cadencia, la sacudida de cámara, la velocidad del golpe y del retorno, `inclinacionApuntando`, `modeloQuietoApuntando`, `potenciaPorNombre`, `efectosPorCategoria` y `efectosPorNombre` (fuerza del ladeo y del zoom: las pistolas van por calibre), `ladeoApuntando`, `duracionSacudida` y `salidaSacudida`, `zoomApuntando` y `zoomApuntandoCategoria`, `sacudidaPorCalor`, `sacudidaRafaga`, `animacionQuieta` (también por nombre de arma) y `quitarVanilla`. En `sacudida` se usa el nombre de la clase de sacudida sin `_C`.
 
 ## Probar tus cambios
 
@@ -177,7 +193,7 @@ Cada valor está explicado en los comentarios del propio archivo. Hay una fila p
 ## Armar el zip
 
 ```powershell
-pwsh -File tools\build-fomod.ps1 -Version 0.2.0
+pwsh -File tools\build-fomod.ps1 -Version 0.3.0
 ```
 
 El resultado queda en `dist\`. Los nombres, descripciones y multiplicadores de los niveles están al principio de `build-fomod.ps1`; si los cambias, actualiza también el README.

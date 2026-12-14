@@ -1,4 +1,4 @@
-param([string]$Version = "0.2.0")
+param([string]$Version = "0.3.0")
 # Empaqueta RoN Black Recoil en un instalador FOMOD bilingüe con tres niveles de intensidad.
 $ErrorActionPreference = 'Stop'
 $T = (Resolve-Path "$PSScriptRoot\..").Path
@@ -71,7 +71,9 @@ EN - Requires UE4SS (https://github.com/UE4SS-RE/RE-UE4SS).
 
 Mod Organizer 2: needs the Ready or Not plugin
 https://github.com/AXC000001/Ready-or-Not-MO2-Plugin
-Then install this zip from MO2 and pick a level.
+1. Install UE4SS from MO2 too (Install a new mod from an archive, pick the UE4SS zip). Skip if you have it.
+2. Install this zip the same way and pick a level.
+3. Enable both and launch the game from MO2.
 
 Manual:
 1. Install UE4SS in Ready Or Not\ReadyOrNot\Binaries\Win64
@@ -82,7 +84,9 @@ To uninstall, delete the RoNBlackRecoil folder. F7 turns the mod on and off in g
 ES - Requiere UE4SS.
 
 Mod Organizer 2: necesita el plugin de Ready or Not (enlace de arriba).
-Luego instala este zip desde MO2 y elige un nivel.
+1. Instala UE4SS también desde MO2 (Instalar un nuevo mod desde un archivo, abre el zip de UE4SS). Si ya lo tienes, salta este paso.
+2. Instala este zip igual y elige un nivel.
+3. Activa los dos y lanza el juego desde MO2.
 
 Manual:
 1. Instala UE4SS en Ready Or Not\ReadyOrNot\Binaries\Win64

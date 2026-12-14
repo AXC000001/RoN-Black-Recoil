@@ -20,7 +20,7 @@ A recoil overhaul for **Ready or Not**: every shot kicks around your point of ai
 
 ---
 
-> **New in 0.2.0:** attachments count · crouching and moving count · choose your own toggle key · lighter code.
+> **New in 0.3.0:** sights stay centred while aiming · every shot tilts the view and pushes the FOV, scaled by calibre · magnums and grenade launchers hit harder · pistols keep a little muzzle rise.
 
 <a id="feel"></a>
 
@@ -34,7 +34,7 @@ Your officer is **trained**: the muzzle no longer climbs forever. Each shot kick
 |---|---|
 | **Sustained fire** | Controlled pairs stay tight. Full auto or trigger spam opens up. Pausing cools the weapon down. |
 | **Aiming vs hip** | From the hip it opens much faster and wider: keep it for close quarters. |
-| **Weapon type** | Pistols, magnums, SMGs, rifles, shotguns and less-lethal each have their own values, scaled by their original recoil. |
+| **Weapon type** | Pistols, magnums, SMGs, rifles, shotguns, grenade launchers and less-lethal each have their own values, scaled by their original recoil. The .357 Python and the LAR Grizzly (MK V) kick like the magnums they are. |
 | **Crouching** | 20% less. |
 | **Moving** | Up to 30% more. |
 | **Attachments** | Muzzle, grip, stock and the rest use their own in-game values: up to 25% less or 30% more. |
@@ -42,6 +42,9 @@ Your officer is **trained**: the muzzle no longer climbs forever. Each shot kick
 ### Comfort
 
 - **Sights stay centred** while aiming: neither the weapon model nor the game's camera shake push them away.
+- **Every shot is felt while aiming:** the view tilts once to one side and back, alternating sides, and the FOV gives a short push. It grows with heat and never drags the sights off centre, even on full auto.
+- **Pistols by calibre:** 5.7 is the lightest, then 9 mm, .45 ACP and 5.56, with the .357 and .50 AE on top.
+- **Pistols and revolvers keep a little muzzle rise** without going stiff.
 - **Softer camera shake** from the hip on the harshest weapons (LAR Grizzly, Python, M14, Mossberg 590M and others that share their shake).
 - **Only your weapon changes.** AI recoil is not touched.
 - **Dry firing** an empty magazine does not kick.
@@ -114,7 +117,7 @@ Everything else is in [`Scripts\config.lua`](RoNBlackRecoil/Scripts/config.lua) 
 Build the installer (the zip is created in `dist\`):
 
 ```powershell
-pwsh -File tools\build-fomod.ps1 -Version 0.2.0
+pwsh -File tools\build-fomod.ps1 -Version 0.3.0
 ```
 
 ## ▌ Shout outs
@@ -133,7 +136,7 @@ Free and open source under [GPL-3.0](LICENSE). Ready or Not and its assets belon
 <details>
 <summary><h2>▌ Español (clic para abrir)</h2></summary>
 
-> **Nuevo en la 0.2.0:** los accesorios cuentan · agacharte y moverte cuentan · eliges tu tecla · código más ligero.
+> **Nuevo en la 0.3.0:** la mira se queda en el centro al apuntar · cada disparo ladea la vista y empuja el FOV, según el calibre · los magnum y los lanzagranadas pegan más fuerte · las pistolas conservan un poco de subida del cañón.
 
 ### Cómo se siente
 
@@ -145,7 +148,7 @@ Tu operador está **entrenado**: el arma ya no sube sin parar. Cada disparo sacu
 |---|---|
 | **Fuego seguido** | Por parejas se controla. En automático o spameando el gatillo se abre. Al pausar, se enfría. |
 | **Apuntar o cadera** | Desde la cadera se abre mucho más y más rápido: déjalo para distancias cortas. |
-| **Tipo de arma** | Pistolas, magnum, subfusiles, fusiles, escopetas y no letales tienen sus valores, según su retroceso original. |
+| **Tipo de arma** | Pistolas, magnum, subfusiles, fusiles, escopetas, lanzagranadas y no letales tienen sus valores, según su retroceso original. El .357 Python y la LAR Grizzly (MK V) patean como los magnum que son. |
 | **Agachado** | 20 % menos. |
 | **En movimiento** | Hasta 30 % más. |
 | **Accesorios** | Boca, empuñadura, culata y demás usan sus valores del juego: hasta 25 % menos o 30 % más. |
@@ -153,6 +156,9 @@ Tu operador está **entrenado**: el arma ya no sube sin parar. Cada disparo sacu
 ### Comodidad
 
 - **La mira se queda en el centro** al apuntar.
+- **Cada disparo se siente al apuntar:** la vista se ladea una vez hacia un lado y vuelve, alternando lados, y el FOV da un empujón corto. Crece con el calor y nunca saca la mira del centro, ni en automático.
+- **Pistolas por calibre:** la 5.7 es la más ligera, luego 9 mm, .45 ACP y 5.56, y arriba el .357 y el .50 AE.
+- **Pistolas y revólveres conservan un poco de subida del cañón** sin quedar rígidos.
 - **Sacudida de cámara más suave** desde la cadera en las armas más bruscas.
 - **Solo cambia tu arma**; la IA no se toca.
 - El gatillo sin balas no da culatazo.
