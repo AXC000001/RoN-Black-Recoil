@@ -1,166 +1,203 @@
 [center][img]https://raw.githubusercontent.com/AXC000001/RoN-Black-Recoil/main/media/portada.png[/img]
 
-[size=5][b]Trained hands. No endless climb.[/b][/size]
-[color=#8a929c]Every shot kicks around your point of aim, then comes back.[/color]
+[size=6][b]RoN Black Recoil[/b][/size]
 
-[size=3][b][color=#ff3b30]VETERAN[/color]   ·   [color=#ff8a2a]CADET[/color]   ·   [color=#ff3b30]ROOKIE[/color][/b][/size]
+[size=3][b]A recoil overhaul for Ready or Not.[/b]
+Each shot kicks around your point of aim, and then your sights return. Your officer is trained: the muzzle never climbs forever.[/size]
 
-[color=#ff8a2a][b]New in 0.3.0:[/b][/color] sights stay centred while aiming · every shot tilts the view and pushes the FOV, by calibre · magnums and grenade launchers hit harder · pistols keep a little muzzle rise[/center]
+[color=#8a929c]Versión en español más abajo.[/color][/center]
 
-[line]
+[quote][b]New in 0.3.0:[/b] sights stay centred while aiming, every shot tilts the view and pushes the FOV by calibre, magnums and grenade launchers hit harder, and pistols keep a little muzzle rise.[/quote]
 
-[size=5][b][color=#ff3b30]▌ HOW IT FEELS[/color][/b][/size]
+[size=5][b][color=#ee4036]How it works[/color][/b][/size]
 
-Your officer is [b]trained[/b]: the muzzle no longer climbs forever. Each shot kicks your view up, down, sideways or diagonally [b]around where you are aiming[/b], and returns. Fire with control and stay tight. Hold the trigger and fight for every round.
+[img]https://raw.githubusercontent.com/AXC000001/RoN-Black-Recoil/main/media/como-funciona-en.png[/img]
 
-[b][color=#ff8a2a]What changes the kick[/color][/b]
+There is no constant climb to fight and no pattern to memorize. Controlled pairs stay tight, and long bursts open up. The mod only changes the weapon in your hands. AI officers and suspects shoot as they always did.
+
+[size=5][b][color=#ee4036]Features[/color][/b][/size]
+
 [list]
-[*][b]Sustained fire:[/b] controlled pairs stay tight, full auto or trigger spam opens up. Pausing cools the weapon down.
-[*][b]Aiming vs hip:[/b] from the hip it opens much faster and wider. Keep it for close quarters.
-[*][b]Weapon type:[/b] pistols, magnums, SMGs, rifles, shotguns, grenade launchers and less-lethal each have their own values, scaled by their original recoil. The .357 Python and the LAR Grizzly (MK V) kick like the magnums they are.
-[*][b]Crouching:[/b] 20% less.
-[*][b]Moving:[/b] up to 30% more.
-[*][b]Attachments:[/b] muzzle, grip, stock and the rest use their own in-game values, up to 25% less or 30% more.
+[*][b]Values for each weapon type[/b]: Pistols, magnums, SMGs, rifles, shotguns, grenade launchers and less-lethal each behave differently, based on every weapon's original recoil.
+[*][b]Aiming matters[/b]: From the hip the kick opens much faster and wider. Keep it for close quarters.
+[*][b]Stance matters[/b]: 20% less kick while crouching and up to 30% more while moving.
+[*][b]Attachments count[/b]: Muzzle devices, grips, stocks and the rest use their own in-game values: up to 25% less or 30% more kick.
+[*][b]Sights stay centred[/b]: While aiming, neither the weapon model nor the game's camera shake push your sights off the target.
+[*][b]Every shot is felt[/b]: When you aim, each shot tilts the view to one side and back, alternating sides, with a short FOV push. It grows with heat and never drags your sights away, even on full auto.
+[*][b]Pistols by calibre[/b]: 5.7 is the lightest, then 9 mm, .45 ACP and 5.56. The .357 Python and the LAR Grizzly (MK V) kick like the magnums they are. Pistols and revolvers keep a little muzzle rise.
+[*][b]Gentler from the hip[/b]: The harshest weapons (LAR Grizzly, Python, M14, Mossberg 590M and others) shake the camera less from the hip.
+[*][b]No dry kick[/b]: Pulling the trigger on an empty magazine does not kick.
 [/list]
 
-[b][color=#ff8a2a]Comfort[/color][/b]
+[size=5][b][color=#ee4036]Levels[/color][/b][/size]
+
+Choose one when you install the mod. You can switch later by reinstalling and picking another.
+
+[img]https://raw.githubusercontent.com/AXC000001/RoN-Black-Recoil/main/media/niveles-en.png[/img]
+
 [list]
-[*][b]Sights stay centred[/b] while aiming: neither the weapon model nor the game's camera shake push them away.
-[*][b]Every shot is felt while aiming:[/b] the view tilts once to one side and back, alternating sides, and the FOV gives a short push. It grows with heat and never drags the sights off centre, even on full auto.
-[*][b]Pistols by calibre:[/b] 5.7 is the lightest, then 9 mm, .45 ACP and 5.56, with the .357 and .50 AE on top.
-[*][b]Pistols and revolvers keep a little muzzle rise[/b] without going stiff.
-[*][b]Softer camera shake[/b] from the hip on the harshest weapons (LAR Grizzly, Python, M14, Mossberg 590M and others that share their shake).
-[*][b]Only your weapon changes.[/b] AI recoil is not touched.
-[*][b]Dry firing[/b] an empty magazine does not kick.
+[*][b]VETERAN[/b] (recommended, x1.00): [i]You know your way around a gun.[/i] Easy to control, even on full auto.
+[*][b]CADET[/b] (x1.35): [i]Not half bad.[/i] Medium. Stick to short bursts.
+[*][b]ROOKIE[/b] (x1.80): [i]Better spend some more time at the range.[/i] Hard. Full auto only up close.
 [/list]
 
-[line]
+[size=5][b][color=#ee4036]Installation[/color][/b][/size]
 
-[size=5][b][color=#ff3b30]▌ INTENSITY LEVELS[/color][/b][/size]
+[b]Required[/b]
 
-You pick one when installing.
 [list]
-[*][b][color=#ff3b30]VETERAN[/color][/b] [color=#8a929c](x1.00, recommended)[/color]: [i]you know your way around a gun.[/i]
-About 1.1-1.5° aiming, 2-3.5° from the hip. [b]Easy[/b], even on full auto.
-[*][b][color=#ff8a2a]CADET[/color][/b] [color=#8a929c](x1.35)[/color]: [i]not half bad.[/i]
-About 1.5-2° aiming, 2.5-4.5° from the hip. [b]Medium[/b], stick to short bursts.
-[*][b][color=#ff3b30]ROOKIE[/color][/b] [color=#8a929c](x1.80)[/color]: [i]better spend some more time at the range.[/i]
-About 2-2.7° aiming, 3.5-6° from the hip. [b]Hard[/b], full auto only up close... the only safe place is where you are aiming.
+[*][url=https://github.com/UE4SS-RE/RE-UE4SS/releases]UE4SS 4.0.0[/url]
+[*]With Mod Organizer 2, also the [url=https://github.com/AXC000001/Ready-or-Not-MO2-Plugin]Ready or Not MO2 plugin[/url]. It lets UE4SS see the mods that MO2 manages, and the installer's paths depend on it.
 [/list]
-[color=#8a929c]Approximate peaks for lethal weapons, standing still with no attachments, from simulation.[/color]
 
-[line]
+[b]With Mod Organizer 2[/b]
 
-[size=5][b][color=#ff3b30]▌ INSTALLATION[/color][/b][/size]
-
-You need [url=https://github.com/UE4SS-RE/RE-UE4SS/releases]UE4SS 4.0.0[/url] and this mod.
-
-[size=4][b]Mod Organizer 2[/b][/size]
 [list=1]
-[*]Install the [url=https://github.com/AXC000001/Ready-or-Not-MO2-Plugin]Ready or Not plugin[/url]. It is required for this installer.
-[*]Install UE4SS from MO2 too, as a normal mod: the plugin puts it where it belongs. Skip this if you already have it.
-[*]Install this zip the same way and pick your level.
+[*]Install the Ready or Not MO2 plugin.
+[*]Install UE4SS from MO2: [b]Install a new mod from an archive[/b] and pick the UE4SS zip. The plugin puts it where it belongs. Skip this if you already have it.
+[*]Download RoN Black Recoil from the [b]Files[/b] tab, install it the same way and choose a level.
 [*]Enable both and launch the game from MO2.
 [/list]
 
-[size=4][b]Manual[/b][/size]
+[b]Manual[/b]
+
 [list=1]
-[*]Install UE4SS in
-[code]Ready Or Not\ReadyOrNot\Binaries\Win64[/code]
-[*]Copy the [b]RoNBlackRecoil[/b] folder from the zip into
-[code]Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods[/code]
-[*]That is VETERAN. For CADET or ROOKIE, copy [i]niveles\2\nivel.lua[/i] or [i]niveles\3\nivel.lua[/i] into [i]RoNBlackRecoil\Scripts[/i] and replace the file.
-[*]To uninstall, delete the folder.
+[*]Install UE4SS in [font=Courier New]Ready Or Not\ReadyOrNot\Binaries\Win64[/font].
+[*]Copy the [font=Courier New]RoNBlackRecoil[/font] folder from the zip into [font=Courier New]Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods\[/font].
+[*]That is VETERAN. For CADET or ROOKIE, copy [font=Courier New]niveles\2\nivel.lua[/font] or [font=Courier New]niveles\3\nivel.lua[/font] into [font=Courier New]RoNBlackRecoil\Scripts\[/font] and replace the file.
 [/list]
+
+[b]To uninstall,[/b] remove it in MO2, or delete the [font=Courier New]RoNBlackRecoil[/font] folder.
+
+[size=5][b][color=#ee4036]Settings[/color][/b][/size]
+
+[b]F7[/b] turns the mod on and off in game, so you can compare it with vanilla.
+
+Everything else is in [font=Courier New]Scripts\config.lua[/font] (comments in Spanish). Restart the game after editing it.
+
+[list]
+[*][font=Courier New]tecla[/font]: toggle key, if F7 clashes with something: "F10", "NUM_ZERO", "CTRL+K"...
+[*][font=Courier New]accesorios = false[/font]: ignores attachments
+[*][font=Courier New]postura = false[/font]: ignores crouching and moving
+[/list]
+
+Updating the mod replaces [font=Courier New]config.lua[/font], so note your changes first. [url=https://github.com/AXC000001/RoN-Black-Recoil/blob/main/SETUP.md]SETUP.md[/url] lists every other setting.
+
+[size=5][b][color=#ee4036]Compatibility[/color][/b][/size]
+
+[list]
+[*][b]Game version[/b]: Steam build 27084019
+[*][b]Works with[/b]: [url=https://www.nexusmods.com/readyornot/mods/9651]RoN Black[/url], which is not required
+[*][b]Not tested yet[/b]: Multiplayer. Reports are welcome.
+[*][b]Conflicts[/b]: Other recoil mods. This one overrides the recoil of the weapon in your hands.
+[*][b]Not changed[/b]: AI recoil, and every weapon you are not holding
+[/list]
+
+[size=5][b][color=#ee4036]Credits and license[/color][/b][/size]
+
+Thanks to VOID Interactive for Ready or Not, and to the UE4SS team for the framework this mod runs on.
+
+Free and open source under the GPL-3.0 license. [url=https://github.com/AXC000001/RoN-Black-Recoil]Source code on GitHub[/url]
+
+[size=1][color=#8a929c]Unofficial fan mod. Ready or Not and its assets belong to VOID Interactive. No game files are included.[/color][/size]
 
 [line]
 
-[size=5][b][color=#ff3b30]▌ SETTINGS[/color][/b][/size]
+[center][size=6][b]Español[/b][/size]
 
-[b]F7[/b] turns the mod on and off in game, so you can compare with vanilla.
+[size=3][b]Un cambio completo al retroceso de Ready or Not.[/b]
+Cada disparo patea alrededor de donde apuntas, y luego la mira regresa. Tu operador está entrenado: el arma nunca sube sin parar.[/size][/center]
 
-Everything else is in [i]Scripts\config.lua[/i]. Restart the game after editing.
-[list]
-[*][b]tecla[/b]: toggle key if F7 clashes, such as "F10", "NUM_ZERO" or "CTRL+K".
-[*][b]accesorios = false[/b]: ignore attachments.
-[*][b]postura = false[/b]: ignore crouching and moving.
-[/list]
-[color=#8a929c]Updating the mod replaces config.lua: note your changes first.[/color]
+[quote][b]Nuevo en la 0.3.0:[/b] la mira se queda en el centro al apuntar, cada disparo ladea la vista y empuja el FOV según el calibre, los magnum y los lanzagranadas pegan más fuerte, y las pistolas conservan un poco de subida del cañón.[/quote]
 
-[line]
+[size=5][b][color=#ee4036]Cómo funciona[/color][/b][/size]
 
-[size=5][b][color=#ff3b30]▌ REQUIREMENTS AND COMPATIBILITY[/color][/b][/size]
+[img]https://raw.githubusercontent.com/AXC000001/RoN-Black-Recoil/main/media/como-funciona-es.png[/img]
 
-[list]
-[*]UE4SS 4.0.0. With Mod Organizer 2, also the [url=https://github.com/AXC000001/Ready-or-Not-MO2-Plugin]Ready or Not plugin[/url].
-[*]Tested on Steam build [b]27084019[/b].
-[*]Works with [url=https://github.com/AXC000001/RoN-Black][b]RoN Black[/b][/url], which is not required.
-[*]Don't combine it with other recoil mods: this one overrides the recoil of the weapon in your hands.
-[*]Multiplayer is untested.
-[/list]
+La mira no sube sin parar y no hay patrones que memorizar. Por parejas se controla y las ráfagas largas se abren. El mod solo cambia el arma que tienes en las manos. Los oficiales de la IA y los sospechosos disparan como siempre.
 
-[line]
-
-[size=5][b][color=#ff3b30]▌ SHOUT OUTS[/color][/b][/size]
+[size=5][b][color=#ee4036]Características[/color][/b][/size]
 
 [list]
-[*][b]VOID Interactive[/b], for Ready or Not.
-[*]The [b]UE4SS team[/b], for the framework this mod runs on.
+[*][b]Valores para cada tipo de arma[/b]: Pistolas, magnum, subfusiles, fusiles, escopetas, lanzagranadas y no letales se comportan distinto, según el retroceso original de cada arma.
+[*][b]Importa si apuntas[/b]: Desde la cadera la patada se abre mucho más y más rápido. Déjala para distancias cortas.
+[*][b]Importa la postura[/b]: 20% menos patada agachado y hasta 30% más en movimiento.
+[*][b]Los accesorios cuentan[/b]: Bocachas, empuñaduras, culatas y demás usan sus valores del juego: hasta 25% menos o 30% más patada.
+[*][b]La mira se queda en el centro[/b]: Al apuntar, ni el modelo del arma ni la sacudida de cámara del juego te sacan la mira del blanco.
+[*][b]Cada disparo se siente[/b]: Al apuntar, cada disparo ladea la vista hacia un lado y vuelve, alternando lados, con un empujón corto del FOV. Crece con el calor y nunca te saca la mira, ni en automático.
+[*][b]Pistolas por calibre[/b]: La 5.7 es la más ligera, luego 9 mm, .45 ACP y 5.56. El .357 Python y la LAR Grizzly (MK V) patean como los magnum que son. Pistolas y revólveres conservan un poco de subida del cañón.
+[*][b]Más suave desde la cadera[/b]: Las armas más bruscas (LAR Grizzly, Python, M14, Mossberg 590M y otras) sacuden menos la cámara desde la cadera.
+[*][b]Sin culatazo en seco[/b]: Jalar el gatillo con el cargador vacío no patea.
 [/list]
 
-[center][size=3][url=https://github.com/AXC000001/RoN-Black-Recoil][b]Source code on GitHub[/b][/url][/size]
-[color=#8a929c]Free and open source, GPL-3.0.[/color][/center]
+[size=5][b][color=#ee4036]Niveles[/color][/b][/size]
 
-[line]
+Elige uno al instalar el mod. Puedes cambiarlo después reinstalando y escogiendo otro.
 
-[spoiler][size=5][b][color=#ff3b30]▌ ESPAÑOL[/color][/b][/size]
+[img]https://raw.githubusercontent.com/AXC000001/RoN-Black-Recoil/main/media/niveles-es.png[/img]
 
-[color=#ff8a2a][b]Nuevo en la 0.3.0:[/b][/color] la mira se queda en el centro al apuntar · cada disparo ladea la vista y empuja el FOV, según el calibre · los magnum y los lanzagranadas pegan más fuerte · las pistolas conservan un poco de subida del cañón
-
-Tu operador está [b]entrenado[/b]: el arma ya no sube sin parar. Cada disparo sacude la vista arriba, abajo, a los lados o en diagonal [b]alrededor de donde apuntas[/b], y regresa. Dispara con control y se queda cerrado. Deja el dedo puesto y peleas cada bala.
-
-[b][color=#ff8a2a]Qué cambia el culatazo[/color][/b]
 [list]
-[*][b]Fuego seguido:[/b] por parejas se controla; en automático o spameando el gatillo se abre. Al pausar, se enfría.
-[*][b]Apuntar o cadera:[/b] desde la cadera se abre mucho más y más rápido.
-[*][b]Tipo de arma:[/b] cada categoría tiene sus valores, según el retroceso original del arma. El .357 Python y la LAR Grizzly (MK V) patean como magnum.
-[*][b]Agachado:[/b] 20 % menos.
-[*][b]En movimiento:[/b] hasta 30 % más.
-[*][b]Accesorios:[/b] usan sus valores del juego, hasta 25 % menos o 30 % más.
+[*][b]VETERANO[/b] (recomendado, x1,00): [i]Sabes manejar armas.[/i] Fácil de controlar, incluso en automático.
+[*][b]CADETE[/b] (x1,35): [i]No se te da tan mal.[/i] Medio. Mejor en ráfagas cortas.
+[*][b]ROOKIE[/b] (x1,80): [i]Mejor practica un poco más.[/i] Difícil. Automático solo de cerca.
 [/list]
 
-[b][color=#ff8a2a]Comodidad[/color][/b]
+[size=5][b][color=#ee4036]Instalación[/color][/b][/size]
+
+[b]Necesario[/b]
+
 [list]
-[*]La mira se queda en el centro al apuntar.
-[*]Cada disparo se siente al apuntar: la vista se ladea una vez y vuelve, alternando lados, y el FOV da un empujón corto. Nunca saca la mira del centro, ni en automático.
-[*]Pistolas por calibre: 5.7 la más ligera, luego 9 mm, .45 ACP y 5.56, y arriba el .357 y el .50 AE.
-[*]Pistolas y revólveres conservan un poco de subida del cañón sin quedar rígidos.
-[*]Sacudida de cámara más suave desde la cadera en las armas más bruscas.
-[*]Solo cambia tu arma; la IA no se toca.
-[*]El gatillo sin balas no da culatazo.
+[*][url=https://github.com/UE4SS-RE/RE-UE4SS/releases]UE4SS 4.0.0[/url]
+[*]Con Mod Organizer 2, también el [url=https://github.com/AXC000001/Ready-or-Not-MO2-Plugin]plugin de Ready or Not para MO2[/url]. Permite que UE4SS vea los mods de MO2, y las rutas del instalador dependen de él.
 [/list]
 
-[b][color=#ff8a2a]Niveles[/color][/b]
-[list]
-[*][b]VETERANO[/b] (x1,00): sabes manejar armas. Unos 1,1-1,5° apuntando y 2-3,5° desde la cadera. Fácil.
-[*][b]CADETE[/b] (x1,35): no se te da tan mal. Unos 1,5-2° y 2,5-4,5°. Medio.
-[*][b]ROOKIE[/b] (x1,80): mejor practica un poco más. Unos 2-2,7° y 3,5-6°. Difícil: automático solo de cerca... el único lugar seguro es donde apuntas.
+[b]Con Mod Organizer 2[/b]
+
+[list=1]
+[*]Instala el plugin de Ready or Not para MO2.
+[*]Instala UE4SS desde MO2: [b]Instalar un nuevo mod desde un archivo[/b] y abre el zip de UE4SS. El plugin lo coloca donde va. Si ya lo tienes, salta este paso.
+[*]Descarga RoN Black Recoil en la pestaña [b]Files[/b], instálalo igual y escoge un nivel.
+[*]Activa los dos y lanza el juego desde MO2.
 [/list]
 
-[b][color=#ff8a2a]Instalación[/color][/b]
-[list]
-[*][b]Mod Organizer 2[/b]: con el plugin de Ready or Not, instala UE4SS 4.0.0 y este mod como mods normales, elige el nivel y activa los dos.
-[*][b]Manual[/b]: instala UE4SS y copia la carpeta [i]RoNBlackRecoil[/i] en [i]ReadyOrNot\Binaries\Win64\ue4ss\Mods[/i]. Para Cadete o Rookie, reemplaza [i]Scripts\nivel.lua[/i] por el de [i]niveles\2[/i] o [i]niveles\3[/i].
+[b]Manual[/b]
+
+[list=1]
+[*]Instala UE4SS en [font=Courier New]Ready Or Not\ReadyOrNot\Binaries\Win64[/font].
+[*]Copia la carpeta [font=Courier New]RoNBlackRecoil[/font] del zip en [font=Courier New]Ready Or Not\ReadyOrNot\Binaries\Win64\ue4ss\Mods\[/font].
+[*]Eso es VETERANO. Para CADETE o ROOKIE, copia [font=Courier New]niveles\2\nivel.lua[/font] o [font=Courier New]niveles\3\nivel.lua[/font] en [font=Courier New]RoNBlackRecoil\Scripts\[/font] y reemplaza el archivo.
 [/list]
 
-[b][color=#ff8a2a]Ajustes[/color][/b]
+[b]Para desinstalar,[/b] quítalo en MO2, o borra la carpeta [font=Courier New]RoNBlackRecoil[/font].
+
+[size=5][b][color=#ee4036]Ajustes[/color][/b][/size]
+
+[b]F7[/b] activa o desactiva el mod en partida, para compararlo con el juego original.
+
+Todo lo demás está en [font=Courier New]Scripts\config.lua[/font]. Reinicia el juego después de editarlo.
+
 [list]
-[*][b]F7[/b] activa o desactiva el mod en partida.
-[*]En [i]Scripts\config.lua[/i]: [i]tecla[/i] cambia la tecla, [i]accesorios = false[/i] los ignora y [i]postura = false[/i] ignora agacharte y moverte.
+[*][font=Courier New]tecla[/font]: tecla para activar o desactivar, si F7 choca con algo: "F10", "NUM_ZERO", "CTRL+K"...
+[*][font=Courier New]accesorios = false[/font]: ignora los accesorios
+[*][font=Courier New]postura = false[/font]: ignora agacharse y moverse
 [/list]
 
-[b][color=#ff8a2a]Compatibilidad[/color][/b]
+Al actualizar el mod se reemplaza [font=Courier New]config.lua[/font], así que apunta tus cambios antes. [url=https://github.com/AXC000001/RoN-Black-Recoil/blob/main/SETUP.md]SETUP.md[/url] explica todos los demás ajustes.
+
+[size=5][b][color=#ee4036]Compatibilidad[/color][/b][/size]
+
 [list]
-[*]Probado en la build de Steam 27084019. Funciona con RoN Black, pero no lo necesita.
-[*]No lo combines con otros mods de retroceso. No probado en multijugador.
-[/list][/spoiler]
+[*][b]Versión del juego[/b]: build de Steam 27084019
+[*][b]Funciona con[/b]: [url=https://www.nexusmods.com/readyornot/mods/9651]RoN Black[/url], que no es necesario
+[*][b]Sin probar todavía[/b]: Multijugador. Se agradecen los reportes.
+[*][b]Conflictos[/b]: Otros mods de retroceso. Este reemplaza el retroceso del arma que tienes en las manos.
+[*][b]No cambia[/b]: El retroceso de la IA, ni las armas que no tienes en las manos
+[/list]
+
+[size=5][b][color=#ee4036]Créditos y licencia[/color][/b][/size]
+
+Gracias a VOID Interactive por Ready or Not, y al equipo de UE4SS por el framework en el que corre este mod.
+
+Libre y de código abierto con licencia GPL-3.0. [url=https://github.com/AXC000001/RoN-Black-Recoil]Código fuente en GitHub[/url]
+
+[size=1][color=#8a929c]Mod de fans, no oficial. Ready or Not y sus recursos pertenecen a VOID Interactive. No incluye archivos del juego.[/color][/size]

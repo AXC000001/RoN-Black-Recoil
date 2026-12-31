@@ -9,7 +9,8 @@ How to change the mod, test it and package it. *[Español más abajo](#español)
 | Ready or Not (Steam) | Tested on build 27084019 |
 | [UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases) | Runs the Lua scripts |
 | Any text editor | Everything is plain text, nothing to compile |
-| [PowerShell 7](https://github.com/PowerShell/PowerShell) on Windows | Only to build the zip or redraw the cover |
+| [PowerShell 7](https://github.com/PowerShell/PowerShell) on Windows | Only to build the zip |
+| Python 3 with Pillow | Only to redraw the cover and the figures |
 | [MO2](https://www.modorganizer.org/) + [Ready or Not plugin](https://github.com/AXC000001/Ready-or-Not-MO2-Plugin) | Optional |
 
 ## Files
@@ -21,7 +22,7 @@ How to change the mod, test it and package it. *[Español más abajo](#español)
 | `RoNBlackRecoil/Scripts/config.lua` | Values you can tune |
 | `RoNBlackRecoil/Scripts/nivel.lua` | Intensity multiplier (a single number) |
 | `tools/build-fomod.ps1` | Builds the zip with the FOMOD installer and the three levels |
-| `tools/portada.ps1` | Draws `media/portada.png` |
+| `tools/portada.py`, `tools/figuras.py` | Draw the cover and the description figures in `media/` (Python 3 with Pillow) |
 
 Code comments and names are in Spanish. The glossary below helps.
 
@@ -136,7 +137,7 @@ Cómo cambiar el mod, probarlo y empaquetarlo.
 - Ready or Not de Steam (probado en la build 27084019).
 - [UE4SS 4.0.0](https://github.com/UE4SS-RE/RE-UE4SS/releases), que ejecuta los scripts Lua.
 - Un editor de texto. Todo es texto plano; no se compila nada.
-- [PowerShell 7](https://github.com/PowerShell/PowerShell) en Windows, solo para armar el zip o redibujar la portada.
+- [PowerShell 7](https://github.com/PowerShell/PowerShell) en Windows, solo para armar el zip. Para redibujar la portada y las figuras, Python 3 con Pillow.
 - Opcional: [MO2](https://www.modorganizer.org/) con el [plugin de Ready or Not](https://github.com/AXC000001/Ready-or-Not-MO2-Plugin).
 
 ## Archivos
@@ -148,7 +149,7 @@ Cómo cambiar el mod, probarlo y empaquetarlo.
 | `RoNBlackRecoil/Scripts/config.lua` | Los valores que puedes ajustar |
 | `RoNBlackRecoil/Scripts/nivel.lua` | Multiplicador de intensidad (un solo número) |
 | `tools/build-fomod.ps1` | Arma el zip con el instalador FOMOD y los tres niveles |
-| `tools/portada.ps1` | Dibuja `media/portada.png` |
+| `tools/portada.py`, `tools/figuras.py` | Dibujan la portada y las figuras de la descripción en `media/` (Python 3 con Pillow) |
 
 ## Cómo funciona `main.lua`
 
