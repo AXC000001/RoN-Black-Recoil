@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Dibuja media/portada.png (1920x1080): el disparo patea alrededor de la mira, la mira regresa
 y cada tiro se siente. Sin recursos del juego. Necesita Pillow. Uso: python tools/portada.py"""
-import math, os
+import math, os, random
 from PIL import Image, ImageDraw, ImageFont
 E, W, H, M = 3, 1920, 1080, 80
 FONDO, PANEL, BORDE = (12, 14, 18), (21, 24, 31), (44, 49, 61)
@@ -88,30 +88,15 @@ def portada():
         texto(x, 968, nota, fuente(30), SUAVE)
     img.resize((W, H), Image.LANCZOS).save(SALE, optimize=True); print(SALE)
 
-def cabecera(an=1300, al=372):                         # banner de Nexus, sin texto: Nexus pone el título encima
-    img = Image.new("RGB", (an * E, al * E), FONDO); d = ImageDraw.Draw(img)
-    for x in range(0, an, 26):                         # retícula tenue, como una mira de fondo
-        d.line([(x * E, 0), (x * E, al * E)], fill=mezcla(FONDO, BORDE, .35), width=E)
-    for y in range(0, al, 26):
-        d.line([(0, y * E), (an * E, y * E)], fill=mezcla(FONDO, BORDE, .35), width=E)
-    def linea(a, b, c, w): d.line([(a[0] * E, a[1] * E), (b[0] * E, b[1] * E)], fill=c, width=round(w * E))
-    def aro(x, y, r, c, w): d.ellipse([(x - r) * E, (y - r) * E, (x + r) * E, (y + r) * E], outline=c, width=round(w * E))
-    def punto(x, y, r, c): d.ellipse([(x - r) * E, (y - r) * E, (x + r) * E, (y + r) * E], fill=c)
-    def mira(x, y, c, w, r):
-        for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)): linea((x + u * r * .4, y + v * r * .4), (x + u * r, y + v * r), c, w)
-        punto(x, y, w * .8, c)
-    cx, cy = 1040, 168                                 # a la derecha: el título de Nexus va a la izquierda
-    aro(cx, cy, 120, mezcla(FONDO, BORDE, .9), 2); aro(cx, cy, 64, mezcla(FONDO, BORDE, .9), 2)
-    for k in range(8):                                 # las patadas posibles alrededor de la mira
-        a = math.radians(k * 45); u, v = math.sin(a), -math.cos(a)
-        c = ROJO if k == 7 else mezcla(FONDO, TENUE, .6)
-        linea((cx + u * 78, cy + v * 78), (cx + u * 108, cy + v * 108), c, 5 if k == 7 else 3)
-    mira(cx - 76, cy - 76, mezcla(FONDO, ROJO, .6), 3, 18)
-    linea((cx - 56, cy - 56), (cx - 22, cy - 22), AZUL, 4)
-    mira(cx, cy, TINTA, 4, 34)
-    d.rectangle([0, (al - 10) * E, an // 2 * E, al * E], fill=ROJO)
-    d.rectangle([an // 2 * E, (al - 10) * E, an * E, al * E], fill=AZUL)
+def cabecera(an=1300, al=372):                         # banner de Nexus: degradado de gris oscuro a negro, sin texto
+    img = Image.new("RGB", (an, al)); d = ImageDraw.Draw(img)
+    gris, negro = (42, 44, 48), (6, 6, 8)
+    rng = random.Random(7); px = img.load()
+    for x in range(an):                                # con un poco de ruido para que no se vean escalones
+        k = x / (an - 1); c = [a + (b - a) * k for a, b in zip(gris, negro)]
+        for y in range(al):
+            r = rng.random() - .5; px[x, y] = tuple(max(0, round(v + r * 1.6)) for v in c)
     sale = os.path.join(os.path.dirname(SALE), "cabecera.png")
-    img.resize((an, al), Image.LANCZOS).save(sale, optimize=True); print(sale)
+    img.save(sale, optimize=True); print(sale)
 
 portada(); cabecera()
