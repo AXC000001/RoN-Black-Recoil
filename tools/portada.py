@@ -90,11 +90,11 @@ def portada():
 
 def cabecera(an=1300, al=372):                         # banner de Nexus: degradado de gris oscuro a negro, sin texto
     img = Image.new("RGB", (an, al)); d = ImageDraw.Draw(img)
-    gris, negro = (42, 44, 48), (6, 6, 8)
+    gris, negro = (60, 61, 65), (0, 0, 0)             # vertical, como el de Black Recoil - Night City
     rng = random.Random(7); px = img.load()
-    for x in range(an):                                # con un poco de ruido para que no se vean escalones
-        k = x / (an - 1); c = [a + (b - a) * k for a, b in zip(gris, negro)]
-        for y in range(al):
+    for y in range(al):                                # con un poco de ruido para que no se vean escalones
+        k = y / (al - 1); c = [a + (b - a) * k for a, b in zip(gris, negro)]
+        for x in range(an):
             r = rng.random() - .5; px[x, y] = tuple(max(0, round(v + r * 1.6)) for v in c)
     sale = os.path.join(os.path.dirname(SALE), "cabecera.png")
     img.save(sale, optimize=True); print(sale)
