@@ -88,4 +88,21 @@ def portada():
         texto(x, 968, nota, fuente(30), SUAVE)
     img.resize((W, H), Image.LANCZOS).save(SALE, optimize=True); print(SALE)
 
-portada()
+def cabecera(an=1300, al=372, m=56):                   # banner de Nexus: solo la banda del título
+    img = Image.new("RGB", (an * E, al * E), BANDA); d = ImageDraw.Draw(img)
+    d.rectangle([0, (al - 10) * E, an // 2 * E, al * E], fill=ROJO)
+    d.rectangle([an // 2 * E, (al - 10) * E, an * E, al * E], fill=AZUL)
+    titulo = "RoN BLACK RECOIL"
+    def caja(t):
+        g = Image.new("L", (an * E, 300 * E)); ImageDraw.Draw(g).text((0, 220 * E), titulo, font=fuente(t, 700), fill=255, anchor="ls")
+        c = g.getbbox(); return c[0], c[1] - 220 * E, c[2], c[3] - 220 * E
+    t = 80
+    while (lambda c: c[2] - c[0])(caja(t + 1)) <= (an - 2 * m) * E: t += 1
+    c = caja(t); base = 92 - c[1] / E
+    d.text((m * E - c[0], base * E), titulo, font=fuente(t, 700), fill=FONDO, anchor="ls")
+    d.text((m * E, (base + 70) * E), "VETERAN  ·  CADET  ·  ROOKIE", font=fuente(30, 700), fill=FONDO, anchor="ls")
+    d.text(((an - m) * E, (base + 70) * E), "Recoil overhaul for Ready or Not", font=fuente(30, 600), fill=FONDO, anchor="rs")
+    sale = os.path.join(os.path.dirname(SALE), "cabecera.png")
+    img.resize((an, al), Image.LANCZOS).save(sale, optimize=True); print(sale)
+
+portada(); cabecera()
