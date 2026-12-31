@@ -88,20 +88,29 @@ def portada():
         texto(x, 968, nota, fuente(30), SUAVE)
     img.resize((W, H), Image.LANCZOS).save(SALE, optimize=True); print(SALE)
 
-def cabecera(an=1300, al=372, m=56):                   # banner de Nexus: solo la banda del título
-    img = Image.new("RGB", (an * E, al * E), BANDA); d = ImageDraw.Draw(img)
+def cabecera(an=1300, al=372):                         # banner de Nexus, sin texto: Nexus pone el título encima
+    img = Image.new("RGB", (an * E, al * E), FONDO); d = ImageDraw.Draw(img)
+    for x in range(0, an, 26):                         # retícula tenue, como una mira de fondo
+        d.line([(x * E, 0), (x * E, al * E)], fill=mezcla(FONDO, BORDE, .35), width=E)
+    for y in range(0, al, 26):
+        d.line([(0, y * E), (an * E, y * E)], fill=mezcla(FONDO, BORDE, .35), width=E)
+    def linea(a, b, c, w): d.line([(a[0] * E, a[1] * E), (b[0] * E, b[1] * E)], fill=c, width=round(w * E))
+    def aro(x, y, r, c, w): d.ellipse([(x - r) * E, (y - r) * E, (x + r) * E, (y + r) * E], outline=c, width=round(w * E))
+    def punto(x, y, r, c): d.ellipse([(x - r) * E, (y - r) * E, (x + r) * E, (y + r) * E], fill=c)
+    def mira(x, y, c, w, r):
+        for u, v in ((1, 0), (-1, 0), (0, 1), (0, -1)): linea((x + u * r * .4, y + v * r * .4), (x + u * r, y + v * r), c, w)
+        punto(x, y, w * .8, c)
+    cx, cy = 1040, 168                                 # a la derecha: el título de Nexus va a la izquierda
+    aro(cx, cy, 120, mezcla(FONDO, BORDE, .9), 2); aro(cx, cy, 64, mezcla(FONDO, BORDE, .9), 2)
+    for k in range(8):                                 # las patadas posibles alrededor de la mira
+        a = math.radians(k * 45); u, v = math.sin(a), -math.cos(a)
+        c = ROJO if k == 7 else mezcla(FONDO, TENUE, .6)
+        linea((cx + u * 78, cy + v * 78), (cx + u * 108, cy + v * 108), c, 5 if k == 7 else 3)
+    mira(cx - 76, cy - 76, mezcla(FONDO, ROJO, .6), 3, 18)
+    linea((cx - 56, cy - 56), (cx - 22, cy - 22), AZUL, 4)
+    mira(cx, cy, TINTA, 4, 34)
     d.rectangle([0, (al - 10) * E, an // 2 * E, al * E], fill=ROJO)
     d.rectangle([an // 2 * E, (al - 10) * E, an * E, al * E], fill=AZUL)
-    titulo = "RoN BLACK RECOIL"
-    def caja(t):
-        g = Image.new("L", (an * E, 300 * E)); ImageDraw.Draw(g).text((0, 220 * E), titulo, font=fuente(t, 700), fill=255, anchor="ls")
-        c = g.getbbox(); return c[0], c[1] - 220 * E, c[2], c[3] - 220 * E
-    t = 80
-    while (lambda c: c[2] - c[0])(caja(t + 1)) <= (an - 2 * m) * E: t += 1
-    c = caja(t); base = 92 - c[1] / E
-    d.text((m * E - c[0], base * E), titulo, font=fuente(t, 700), fill=FONDO, anchor="ls")
-    d.text((m * E, (base + 70) * E), "VETERAN  ·  CADET  ·  ROOKIE", font=fuente(30, 700), fill=FONDO, anchor="ls")
-    d.text(((an - m) * E, (base + 70) * E), "Recoil overhaul for Ready or Not", font=fuente(30, 600), fill=FONDO, anchor="rs")
     sale = os.path.join(os.path.dirname(SALE), "cabecera.png")
     img.resize((an, al), Image.LANCZOS).save(sale, optimize=True); print(sale)
 
